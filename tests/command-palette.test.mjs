@@ -38,6 +38,9 @@ test('rankItems prioritizes exact subject code and title matches', () => {
   assert.equal(res[0].url, 'subject.html?sub=DS');
   assert.ok(base.filter((item) => item.kind === 'subject').length === 9);
   assert.ok(base.filter((item) => item.kind === 'page').length === 13);
+
+  const shortcutMatch = cp.rankItems('shortcuts', base);
+  assert.ok(shortcutMatch.some((item) => item.action === 'shortcuts'));
 });
 
 test('buildFileItems maps cached materials to subject deep-link preview URLs', () => {

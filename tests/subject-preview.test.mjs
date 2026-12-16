@@ -32,12 +32,14 @@ function loadBrowserScript(relPath, extraGlobals = {}) {
   return win;
 }
 
-test('getPreviewKind classifies pdf, image, and unsupported files', () => {
+test('getPreviewKind classifies pdf, image, text, and unsupported files', () => {
   const { KLSubjectPreview: sp } = loadBrowserScript('github-materials.js');
   assert.equal(sp.getPreviewKind('Unit 1 Notes.pdf'), 'pdf');
   assert.equal(sp.getPreviewKind('diagram.PNG'), 'image');
   assert.equal(sp.getPreviewKind('photo.jpeg'), 'image');
   assert.equal(sp.getPreviewKind('photo.webp'), 'image');
+  assert.equal(sp.getPreviewKind('notes.txt'), 'text');
+  assert.equal(sp.getPreviewKind('prog.c'), 'text');
   assert.equal(sp.getPreviewKind('archive.zip'), 'none');
   assert.equal(sp.getPreviewKind('slides.pptx'), 'none');
 });
@@ -50,6 +52,10 @@ test('buildPreviewUrl builds raw URL for images and Google Docs Viewer URL for P
   const rawPdf = 'https://media.githubusercontent.com/media/2500031148/klmaterial/main/materials/DS/Unit%201.pdf';
   const expected = 'https://docs.google.com/gview?embedded=true&url=' + encodeURIComponent(rawPdf);
   assert.equal(sp.buildPreviewUrl({ name: 'Unit 1.pdf', folder: 'DS' }, rawPdf), expected);
+
+  const rawTxt = 'https://raw.githubusercontent.com/2500031148/klmaterial/main/materials/DS/stack.txt';
+  assert.equal(sp.buildPreviewUrl({ name: 'stack.txt', folder: 'DS' }, rawTxt), rawTxt);
+
   assert.equal(sp.buildPreviewUrl({ name: 'lab.zip', folder: 'DS' }, 'https://example.com/lab.zip'), null);
 });
 

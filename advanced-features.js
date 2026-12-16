@@ -260,7 +260,6 @@ class PWAInstallPrompt {
 // Initialize all features when DOM is loaded
 document.addEventListener('DOMContentLoaded', () => {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const finePointer = window.matchMedia('(pointer: fine)').matches;
 
   // Theme Manager
   new ThemeManager();

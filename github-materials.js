@@ -109,12 +109,13 @@ function getPreviewKind(fileName) {
   const ext = str.slice(dotIdx);
   if (ext === '.pdf') return 'pdf';
   if (['.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg'].includes(ext)) return 'image';
+  if (['.txt', '.md', '.c', '.py', '.json'].includes(ext)) return 'text';
   return 'none';
 }
 
 function buildPreviewUrl(file, downloadUrl) {
   const kind = getPreviewKind(file && file.name);
-  if (kind === 'image') return downloadUrl || null;
+  if (kind === 'image' || kind === 'text') return downloadUrl || null;
   if (kind === 'pdf' && downloadUrl) {
     return 'https://docs.google.com/gview?embedded=true&url=' + encodeURIComponent(downloadUrl);
   }
@@ -457,9 +458,11 @@ async function loadMaterialsFromGitHubTree() {
     });
   });
 
-  // Cache the result
+  // Cache the result when non-empty
   try {
-    localStorage.setItem(CACHE_KEY, JSON.stringify({ data: grouped, timestamp: Date.now() }));
+    if (Object.keys(grouped).length > 0) {
+      localStorage.setItem(CACHE_KEY, JSON.stringify({ data: grouped, timestamp: Date.now() }));
+    }
   } catch (e) {
     console.warn('Cache write error:', e);
   }
@@ -958,6 +961,22 @@ function openFilePreview(file) {
       frame.title = cleanTitle;
       frame.loading = 'lazy';
       bodyEl.appendChild(frame);
+    } else if (kind === 'text' && previewUrl) {
+      const pre = document.createElement('pre');
+      pre.className = 'preview-dialog-text';
+      pre.textContent = 'Loading file preview…';
+      bodyEl.appendChild(pre);
+      fetch(previewUrl)
+        .then((res) => {
+          if (!res.ok) throw new Error('Fetch failed');
+          return res.text();
+        })
+        .then((txt) => {
+          pre.textContent = txt;
+        })
+        .catch(() => {
+          pre.textContent = 'Could not load text preview. Use "Open in New Tab" or "Download" above.';
+        });
     } else {
       const box = document.createElement('div');
       box.className = 'preview-dialog-fallback';

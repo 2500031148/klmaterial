@@ -110,14 +110,14 @@
         <div class="glass filter-bar stagger" id="search-container-box" style="animation-delay:0.2s">
             <div style="display: flex; align-items: center; position: relative; width: 100%;">
                 <input type="text" id="search-bar" class="glass-input" placeholder="Search files in this subject (e.g. Notes, Textbook)..." style="width: 100%;">
-                <button id="clear-search">&times;</button>
+                <button type="button" id="clear-search" aria-label="Clear search">&times;</button>
             </div>
             
             <!-- Hidden required selectors for github-materials.js -->
             <div id="year-selector" class="selector-pills" style="display:none;"></div>
             <div id="semester-group" style="display:none;"><div id="semester-selector" class="selector-pills"></div></div>
             <div id="subject-group" style="display:none;"><div id="subject-selector" class="selector-pills"></div></div>
-            <div id="filter-breadcrumb" style="display:none"><span id="breadcrumb-path"></span><button id="breadcrumb-reset">Reset</button></div>
+            <div id="filter-breadcrumb" style="display:none"><span id="breadcrumb-path"></span><button type="button" id="breadcrumb-reset">Reset</button></div>
         </div>
 
         <div style="margin-bottom: 20px;">
@@ -140,7 +140,10 @@
         <div class="footer-links">
             <a href="materials.html">Materials</a><a href="roadmap.html">Roadmap</a><a href="cgpa.html">CGPA Calc</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a>
         </div>
-        <div style="color:var(--text-muted);font-size:13px">&copy; 2026 Praveen Reddy &middot; Built for KL University students</div>
+        <div style="color:var(--text-muted);font-size:13px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap">
+            <span>&copy; 2026 Praveen Reddy &middot; Built for KL University students</span>
+            <button type="button" class="btn btn-glass" style="padding:4px 10px;font-size:12px" onclick="if(window.KLShortcuts)window.KLShortcuts.open()">Shortcuts <span class="mono">?</span></button>
+        </div>
     </footer>
 
     <dialog id="file-preview-dialog" closedby="any" aria-labelledby="previewDialogTitle">

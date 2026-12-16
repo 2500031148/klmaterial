@@ -616,8 +616,13 @@ html[data-theme="light"] .contact-item {
   color: #0077ff;
 }
 
-html[data-theme="light"] .btn {
-  background: linear-gradient(90deg, #0077ff, #00d4ff);
+html[data-theme="light"] .btn:not(.btn-glass):not(.preview-btn) {
+  background: linear-gradient(90deg, #0077ff, #0284c7);
+}
+html[data-theme="light"] .btn-glass,
+html[data-theme="light"] .preview-btn {
+  background: rgba(255, 255, 255, 0.82) !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
 }
 
 /* Ensure nav links use readable dark text in light mode */
@@ -774,8 +779,9 @@ html[data-theme="light"] .cta-button {
 }
 
 html[data-theme="light"] .btn-glass,
+html[data-theme="light"] .preview-btn,
 html[data-theme="light"] .resource-link,
-html[data-theme="light"] .download-link,
+html[data-theme="light"] .download-link:not(.btn-primary),
 html[data-theme="light"] .year-badge,
 html[data-theme="light"] .material-count,
 html[data-theme="light"] .file-type-badge,
@@ -966,11 +972,6 @@ html[data-theme="light"] .no-results {
     height: 44px;
     z-index: 10001;
     /* Stay above sticky header */
-  }
-
-  .custom-cursor,
-  .custom-cursor-dot {
-    display: none;
   }
 
   .scroll-progress {

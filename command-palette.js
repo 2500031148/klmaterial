@@ -76,6 +76,16 @@
         icon: p.icon
       });
     }
+    list.push({
+      id: 'action:shortcuts',
+      kind: 'action',
+      action: 'shortcuts',
+      title: 'Keyboard Shortcuts',
+      subtitle: 'Open shortcuts reference (?)',
+      keywords: 'shortcuts keyboard help hotkeys ?',
+      url: '#shortcuts',
+      icon: 'sparkles'
+    });
     return list;
   }
 
@@ -182,6 +192,7 @@
       var parsed = JSON.parse(raw);
       if (!parsed || !parsed.data || typeof parsed.timestamp !== 'number') return null;
       if (Date.now() - parsed.timestamp >= CACHE_DURATION) return null;
+      if (Object.keys(parsed.data).length === 0) return null;
       return parsed.data;
     } catch (_) {
       return null;
@@ -312,20 +323,39 @@
         }
       } else if (e.key === 'Enter') {
         var target = currentResults[activeIndex];
-        if (target && target.url) {
+        if (target) {
           e.preventDefault();
-          close();
-          window.location.href = target.url;
+          activateItem(target);
         }
       }
     });
 
     resultsEl.addEventListener('click', function (e) {
       var link = e.target.closest('a.kl-cmd-item');
-      if (link) close();
+      if (!link) return;
+      var action = link.getAttribute('data-action');
+      if (action) {
+        e.preventDefault();
+        activateItem({ action: action, url: link.getAttribute('href') });
+      } else {
+        close();
+      }
     });
 
     return dlg;
+  }
+
+  function activateItem(item) {
+    close();
+    if (item && item.action === 'shortcuts') {
+      if (root.KLShortcuts && typeof root.KLShortcuts.open === 'function') {
+        root.KLShortcuts.open();
+      }
+      return;
+    }
+    if (item && item.url) {
+      window.location.href = item.url;
+    }
   }
 
   function updateActiveRow() {
@@ -361,13 +391,14 @@
       return;
     }
 
-    var kindLabels = { subject: 'Subject', page: 'Page', file: 'Material' };
+    var kindLabels = { subject: 'Subject', page: 'Page', file: 'Material', action: 'Action' };
     var html = '';
     for (var i = 0; i < currentResults.length; i++) {
       var item = currentResults[i];
       var cls = 'kl-cmd-item' + (i === activeIndex ? ' is-active' : '');
+      var actionAttr = item.action ? ' data-action="' + escapeHtml(item.action) + '"' : '';
       html +=
-        '<a class="' + cls + '" role="option" aria-selected="' + (i === activeIndex ? 'true' : 'false') + '" href="' + escapeHtml(item.url) + '">' +
+        '<a class="' + cls + '" role="option" aria-selected="' + (i === activeIndex ? 'true' : 'false') + '" href="' + escapeHtml(item.url) + '"' + actionAttr + '>' +
           '<span class="kl-cmd-item-icon" aria-hidden="true">' + getIconHtml(item) + '</span>' +
           '<span class="kl-cmd-item-body">' +
             '<div class="kl-cmd-item-title">' + escapeHtml(item.title) + '</div>' +
@@ -409,7 +440,7 @@
           grouped[subLabel].push({ name: fileName, folder: folder, size: entry.size || 0 });
         });
         try {
-          if (typeof localStorage !== 'undefined') {
+          if (typeof localStorage !== 'undefined' && Object.keys(grouped).length > 0) {
             localStorage.setItem(CACHE_KEY, JSON.stringify({ data: grouped, timestamp: Date.now() }));
           }
         } catch (_) { /* ignore storage quota errors */ }
@@ -475,6 +506,27 @@
       if (e.target.closest('[data-cmd-open]')) {
         e.preventDefault();
         open();
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var navContainer = document.querySelector('.navbar .nav-container');
+      if (!navContainer || navContainer.querySelector('.nav-cmd-btn')) return;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'nav-cmd-btn';
+      btn.setAttribute('data-cmd-open', '');
+      btn.setAttribute('aria-label', 'Open quick search');
+      btn.title = 'Search (⌘K / /)';
+      var searchSvg = root.KLIcons
+        ? root.KLIcons.ui('search', 16)
+        : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>';
+      btn.innerHTML = searchSvg + '<span class="nav-cmd-label">Search</span><kbd class="nav-cmd-kbd">⌘K</kbd>';
+      var mobileBtn = navContainer.querySelector('.mobile-btn, .mobile-toggle, #mobBtn, #mobileToggle');
+      if (mobileBtn) {
+        navContainer.insertBefore(btn, mobileBtn);
+      } else {
+        navContainer.appendChild(btn);
       }
     });
   }
