@@ -9,7 +9,7 @@
 <script>(function(){try{var t=localStorage.getItem("klm-theme-v1")||localStorage.getItem("theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t;}}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Roadmap Page Specific Styles */
 .quote-card { max-width: 800px; margin: 0 auto 60px; padding: 24px; text-align: center; font-style: italic; font-size: 1.1rem; color: var(--text-secondary); }
@@ -156,7 +156,10 @@
         <div class="footer-links">
             <a href="materials.html">Materials</a><a href="roadmap.html">Roadmap</a><a href="cgpa.html">CGPA Calc</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a>
         </div>
-        <div style="color:var(--text-muted);font-size:13px">&copy; 2026 Praveen Reddy &middot; Made with ❤️ for KL University students</div>
+        <div style="color:var(--text-muted);font-size:13px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap">
+            <span>&copy; 2026 Praveen Reddy &middot; Built for KL University students</span>
+            <button type="button" class="btn btn-glass" style="padding:4px 10px;font-size:12px" onclick="if(window.KLShortcuts)window.KLShortcuts.open()">Shortcuts <span class="mono">?</span></button>
+        </div>
     </footer>
     <button class="glass scroll-top" id="sTop" onclick="window.scrollTo(0,0)">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg>
@@ -166,6 +169,9 @@
 
 </script>
 
+<script defer src="icons.js"></script>
+<script defer src="study-store.js"></script>
+<script defer src="command-palette.js"></script>
 <script defer src="ui.js"></script>
 <script defer fetchpriority="low" src="advanced-features.js"></script>
 <script defer fetchpriority="low" src="chatbot.js"></script>

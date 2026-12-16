@@ -10,7 +10,7 @@
 <script>(function(){try{var t=localStorage.getItem("klm-theme-v1")||localStorage.getItem("theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t;}}catch(e){}})();</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         /* Contact Page Specific Styles */
         .contact-form-card {
@@ -125,17 +125,17 @@
 
             <div class="info-cards-grid">
                 <div class="glass glass-card info-card stagger" style="animation-delay:0.3s">
-                    <div class="info-icon">💬</div>
+                    <div class="info-icon" data-ui-icon="sparkles" aria-hidden="true"></div>
                     <h3 style="font-size:1.2rem">Issues &amp; Requests</h3>
                     <p style="color:var(--text-secondary)"><a href="https://github.com/2500031148/klmaterial/issues" target="_blank" rel="noopener noreferrer">Open a GitHub Issue</a></p>
                 </div>
                 <div class="glass glass-card info-card stagger" style="animation-delay:0.4s">
-                    <div class="info-icon">🎓</div>
+                    <div class="info-icon" data-ui-icon="book" aria-hidden="true"></div>
                     <h3 style="font-size:1.2rem">University</h3>
                     <p style="color:var(--text-secondary)">KL University, Vijayawada</p>
                 </div>
                 <div class="glass glass-card info-card stagger" style="animation-delay:0.5s">
-                    <div class="info-icon">💻</div>
+                    <div class="info-icon" data-ui-icon="external" aria-hidden="true"></div>
                     <h3 style="font-size:1.2rem">GitHub</h3>
                     <p style="color:var(--text-secondary)">github.com/2500031148/klmaterial</p>
                 </div>
@@ -145,11 +145,14 @@
 
         <footer class="glass footer stagger" style="animation-delay:0.6s">
             <div style="font-weight:600;font-size:18px">KL Material</div>
-            <p style="color:var(--text-secondary);margin-top:8px">always free, always accessible</p>
+            <p style="color:var(--text-secondary);margin-top:8px">Always free, always accessible</p>
             <div class="footer-links">
                 <a href="materials.html">Materials</a><a href="roadmap.html">Roadmap</a><a href="cgpa.html">CGPA Calc</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a>
             </div>
-            <div style="color:var(--text-muted);font-size:13px">&copy; 2026 Praveen Reddy &middot; Made with ❤️ for KL University students</div>
+            <div style="color:var(--text-muted);font-size:13px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap">
+                <span>&copy; 2026 Praveen Reddy &middot; Built for KL University students</span>
+                <button type="button" class="btn btn-glass" style="padding:4px 10px;font-size:12px" onclick="if(window.KLShortcuts)window.KLShortcuts.open()">Shortcuts <span class="mono">?</span></button>
+            </div>
         </footer>
 
         <button class="glass scroll-top" id="sTop" onclick="window.scrollTo(0,0)">
@@ -160,11 +163,18 @@
 
         <!-- Toast -->
         <div class="glass toast-msg" id="toast">
-            Message sent! I'll get back to you soon. 🎉
+            Message sent! I'll get back to you soon.
         </div>
     </div>
 
 <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        if (window.KLIcons) {
+            document.querySelectorAll('[data-ui-icon]').forEach(function (el) {
+                el.innerHTML = window.KLIcons.ui(el.getAttribute('data-ui-icon'), 24);
+            });
+        }
+    });
     function handleForm(e) {
         e.preventDefault();
         const toast = document.getElementById('toast');
@@ -174,6 +184,9 @@
     }
 </script>
 
+    <script defer src="icons.js"></script>
+    <script defer src="study-store.js"></script>
+    <script defer src="command-palette.js"></script>
     <script defer src="ui.js"></script>
     <script defer fetchpriority="low" src="advanced-features.js"></script>
     <script defer fetchpriority="low" src="chatbot.js"></script>

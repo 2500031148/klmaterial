@@ -149,16 +149,16 @@
 
         <!-- Search -->
         <div class="formula-search-wrap stagger" style="animation-delay:0.15s">
-            <input type="text" id="formulaSearch" class="glass-input" placeholder="🔍  Search formulas (e.g. BFS, DeMorgan, Fibonacci…)" oninput="searchFormulas()">
+            <input type="text" id="formulaSearch" class="glass-input" placeholder="Search formulas (e.g. BFS, DeMorgan, Fibonacci…)" oninput="searchFormulas()">
         </div>
 
         <!-- Tabs -->
         <div class="formula-tabs stagger" style="animation-delay:0.18s" id="formulaTabs">
-            <button class="ftab active" onclick="showSection('dsa',this)">🧮 DSA</button>
-            <button class="ftab" onclick="showSection('dm',this)">📐 Discrete Math</button>
-            <button class="ftab" onclick="showSection('dl',this)">⚡ Digital Logic</button>
-            <button class="ftab" onclick="showSection('coa',this)">🖥️ COA</button>
-            <button class="ftab" onclick="showSection('python',this)">🐍 Python</button>
+            <button class="ftab active" onclick="showSection('dsa',this)">DSA</button>
+            <button class="ftab" onclick="showSection('dm',this)">Discrete Math</button>
+            <button class="ftab" onclick="showSection('dl',this)">Digital Logic</button>
+            <button class="ftab" onclick="showSection('coa',this)">COA</button>
+            <button class="ftab" onclick="showSection('python',this)">Python</button>
         </div>
 
         <!-- ── DSA ─────────────────────────────────────────── -->
@@ -442,7 +442,10 @@
             <a href="about.html">About</a>
             <a href="privacy.html">Privacy</a>
         </div>
-        <div style="color:var(--text-muted);font-size:13px">&copy; 2026 Praveen Reddy &middot; Made with ❤️ for KL University students</div>
+        <div style="color:var(--text-muted);font-size:13px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap">
+            <span>&copy; 2026 Praveen Reddy &middot; Built for KL University students</span>
+            <button type="button" class="btn btn-glass" style="padding:4px 10px;font-size:12px" onclick="if(window.KLShortcuts)window.KLShortcuts.open()">Shortcuts <span class="mono">?</span></button>
+        </div>
     </footer>
     <button class="glass scroll-top" id="sTop" onclick="window.scrollTo(0,0)">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg>
@@ -493,6 +496,9 @@ function searchFormulas() {
 }
 </script>
 
+<script defer src="icons.js"></script>
+<script defer src="study-store.js"></script>
+<script defer src="command-palette.js"></script>
 <script defer src="ui.js"></script>
 <script defer fetchpriority="low" src="advanced-features.js"></script>
 <script defer fetchpriority="low" src="chatbot.js"></script>

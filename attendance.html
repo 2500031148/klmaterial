@@ -9,7 +9,7 @@
 <script>(function(){try{var t=localStorage.getItem("klm-theme-v1")||localStorage.getItem("theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t;}}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ── Attendance Page Specific Styles ─────────────────────── */
 .att-header-section { text-align: center; }
@@ -34,7 +34,7 @@
   display: flex; flex-direction: column; gap: 8px;
 }
 .summary-value {
-  font-size: 2.4rem; font-weight: 700; letter-spacing: -1px;
+  font-size: 2.4rem; font-weight: 700; letter-spacing: -1px; font-variant-numeric: tabular-nums;
 }
 .summary-label { font-size: 0.9rem; color: var(--text-secondary); font-weight: 500; }
 
@@ -210,7 +210,7 @@
         <!-- Threshold Slider -->
         <div class="glass glass-card threshold-card stagger" style="animation-delay:0.15s">
             <div class="threshold-row">
-                <div class="threshold-label">🎯 Required Attendance Threshold</div>
+                <div class="threshold-label">Required Attendance Threshold</div>
                 <input type="range" class="threshold-slider" id="thresholdSlider" min="50" max="90" value="75" step="5">
                 <div class="threshold-val" id="thresholdVal">75%</div>
             </div>
@@ -234,7 +234,7 @@
 
         <!-- Add Subject Panel -->
         <div class="glass glass-card add-panel stagger" style="animation-delay:0.25s">
-            <h2>➕ Add Subject</h2>
+            <h2>Add Subject</h2>
             <div class="add-row">
                 <input type="text" id="attSubName" class="glass-input" placeholder="Subject name (e.g. Data Structures)">
                 <input type="number" id="attHeld" class="glass-input" placeholder="Classes held" min="0">
@@ -261,7 +261,10 @@
             <a href="about.html">About</a>
             <a href="privacy.html">Privacy</a>
         </div>
-        <div style="color:var(--text-muted);font-size:13px">&copy; 2026 Praveen Reddy &middot; Made with ❤️ for KL University students</div>
+        <div style="color:var(--text-muted);font-size:13px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap">
+            <span>&copy; 2026 Praveen Reddy &middot; Built for KL University students</span>
+            <button type="button" class="btn btn-glass" style="padding:4px 10px;font-size:12px" onclick="if(window.KLShortcuts)window.KLShortcuts.open()">Shortcuts <span class="mono">?</span></button>
+        </div>
     </footer>
     <button class="glass scroll-top" id="sTop" onclick="window.scrollTo(0,0)">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg>
@@ -504,6 +507,9 @@ load();
 render();
 </script>
 
+<script defer src="icons.js"></script>
+<script defer src="study-store.js"></script>
+<script defer src="command-palette.js"></script>
 <script defer src="ui.js"></script>
 <script defer fetchpriority="low" src="advanced-features.js"></script>
 <script defer fetchpriority="low" src="chatbot.js"></script>

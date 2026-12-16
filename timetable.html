@@ -9,7 +9,7 @@
 <script>(function(){try{var t=localStorage.getItem("klm-theme-v1")||localStorage.getItem("theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t;}}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ── Timetable Page ──────────────────────────────────── */
 .tt-toolbar {
@@ -179,7 +179,7 @@
 
         <!-- Add Class Form -->
         <div class="glass glass-card tt-form-card stagger" style="animation-delay:0.15s">
-            <h2>➕ Add a Class</h2>
+            <h2>Add a Class</h2>
             <div class="tt-form-row">
                 <input type="text" id="ttSubject" class="glass-input" placeholder="Subject (e.g. Data Structures)">
                 <select id="ttDay" class="glass-input">
@@ -216,10 +216,10 @@
         <!-- Grid Card -->
         <div class="glass glass-card tt-grid-card stagger" style="animation-delay:0.25s">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px">
-                <h2 style="margin:0">📅 Weekly Schedule</h2>
+                <h2 style="margin:0">Weekly Schedule</h2>
                 <div class="tt-actions">
-                    <button class="tt-action-btn" onclick="exportPNG()" title="Save as PNG">🖼️ Save Image</button>
-                    <button class="tt-action-btn danger" onclick="clearAll()" title="Clear timetable">🗑 Clear All</button>
+                    <button class="tt-action-btn" onclick="exportPNG()" title="Save as PNG">Save Image</button>
+                    <button class="tt-action-btn danger" onclick="clearAll()" title="Clear timetable">Clear All</button>
                 </div>
             </div>
             <table class="tt-table" id="ttTable">
@@ -255,7 +255,10 @@
             <a href="about.html">About</a>
             <a href="privacy.html">Privacy</a>
         </div>
-        <div style="color:var(--text-muted);font-size:13px">&copy; 2026 Praveen Reddy &middot; Made with ❤️ for KL University students</div>
+        <div style="color:var(--text-muted);font-size:13px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap">
+            <span>&copy; 2026 Praveen Reddy &middot; Built for KL University students</span>
+            <button type="button" class="btn btn-glass" style="padding:4px 10px;font-size:12px" onclick="if(window.KLShortcuts)window.KLShortcuts.open()">Shortcuts <span class="mono">?</span></button>
+        </div>
     </footer>
     <button class="glass scroll-top" id="sTop" onclick="window.scrollTo(0,0)">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg>
@@ -498,6 +501,9 @@ load();
 render();
 </script>
 
+<script defer src="icons.js"></script>
+<script defer src="study-store.js"></script>
+<script defer src="command-palette.js"></script>
 <script defer src="ui.js"></script>
 <script defer fetchpriority="low" src="advanced-features.js"></script>
 <script defer fetchpriority="low" src="chatbot.js"></script>

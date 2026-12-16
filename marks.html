@@ -9,7 +9,7 @@
 <script>(function(){try{var t=localStorage.getItem("klm-theme-v1")||localStorage.getItem("theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t;}}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ── Marks Calculator ────────────────────────────── */
 
@@ -52,7 +52,7 @@
   flex-direction: column; align-items: center; gap: 14px;
   text-align: center;
 }
-.marks-big { font-size: 3.6rem; font-weight: 700; letter-spacing: -2px; line-height: 1; }
+.marks-big { font-size: 3.6rem; font-weight: 700; letter-spacing: -2px; line-height: 1; font-variant-numeric: tabular-nums; }
 .marks-breakdown {
   display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;
   font-size: 0.88rem; color: var(--text-secondary);
@@ -164,7 +164,7 @@
 
         <!-- Input Form -->
         <div class="glass glass-card marks-form stagger" style="animation-delay:0.2s">
-            <h2>📝 Enter Your Marks</h2>
+            <h2>Enter Your Marks</h2>
 
             <div class="marks-section-title">Mid-1 Exam (out of 30 → best 15 counted)</div>
             <div class="marks-row">
@@ -218,12 +218,12 @@
             <div style="color:var(--text-muted);font-size:0.9rem">out of 30</div>
             <div class="marks-breakdown" id="breakdownDisplay"></div>
             <div id="gradeHintDisplay" style="font-size:0.88rem;color:var(--text-secondary)"></div>
-            <button class="btn btn-primary" style="margin-top:8px" onclick="copyMarks()">📋 Copy Result</button>
+            <button class="btn btn-primary" style="margin-top:8px" onclick="copyMarks()">Copy Result</button>
         </div>
 
         <!-- End-Sem Predictor -->
         <div class="glass glass-card predict-section stagger" style="animation-delay:0.3s">
-            <h2>🎯 End-Sem Score Predictor</h2>
+            <h2>End-Sem Score Predictor</h2>
             <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:18px">How much do you need in the End Semester exam to hit your desired final grade?</p>
             <div class="predict-inner">
                 <div class="marks-label">
@@ -244,7 +244,7 @@
 
         <!-- KL Grade Table -->
         <div class="glass glass-card grade-table-card stagger" style="animation-delay:0.35s">
-            <h2>📊 KL University Grade Reference</h2>
+            <h2>KL University Grade Reference</h2>
             <table class="gt-table">
                 <thead>
                     <tr>
@@ -278,7 +278,10 @@
             <a href="about.html">About</a>
             <a href="privacy.html">Privacy</a>
         </div>
-        <div style="color:var(--text-muted);font-size:13px">&copy; 2026 Praveen Reddy &middot; Made with ❤️ for KL University students</div>
+        <div style="color:var(--text-muted);font-size:13px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap">
+            <span>&copy; 2026 Praveen Reddy &middot; Built for KL University students</span>
+            <button type="button" class="btn btn-glass" style="padding:4px 10px;font-size:12px" onclick="if(window.KLShortcuts)window.KLShortcuts.open()">Shortcuts <span class="mono">?</span></button>
+        </div>
     </footer>
     <button class="glass scroll-top" id="sTop" onclick="window.scrollTo(0,0)">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg>
@@ -413,6 +416,9 @@ function showToast(msg) {
 }
 </script>
 
+<script defer src="icons.js"></script>
+<script defer src="study-store.js"></script>
+<script defer src="command-palette.js"></script>
 <script defer src="ui.js"></script>
 <script defer fetchpriority="low" src="advanced-features.js"></script>
 <script defer fetchpriority="low" src="chatbot.js"></script>
