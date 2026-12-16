@@ -14,7 +14,7 @@
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' https: data:; connect-src 'self' https://api.github.com https://data.jsdelivr.com https://raw.githubusercontent.com https://media.githubusercontent.com https://*.supabase.co https://www.google-analytics.com; frame-ancestors 'none'" />
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' https: data:; connect-src 'self' https://api.github.com https://data.jsdelivr.net https://raw.githubusercontent.com https://media.githubusercontent.com https://*.supabase.co" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
@@ -48,16 +48,6 @@
         <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
             rel="stylesheet" />
     </noscript>
-
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NZ0SERPS7L"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'G-NZ0SERPS7L');
-    </script>
-    <script defer src="cookie-consent.js"></script>
 
     <style>
         .privacy-page {
@@ -193,7 +183,7 @@
     <main class="page-content" id="main-content">
         <div class="privacy-hero">
             <h1 class="privacy-title">Privacy Policy</h1>
-            <p class="privacy-updated">Last updated: March 25, 2026</p>
+            <p class="privacy-updated">Last updated: December 16, 2026</p>
         </div>
 
         <div class="privacy-page">
@@ -201,28 +191,21 @@
                 <h2><i class="fa-solid fa-circle-info"></i> Overview</h2>
                 <p>KL Material Study Hub ("we", "us") is a free educational website providing study materials for KL
                     University CSE students. We are committed to protecting your privacy. This policy explains what data
-                    is collected and how it is used.</p>
+                    is processed and how it is used.</p>
             </div>
 
             <div class="privacy-section">
-                <h2><i class="fa-solid fa-chart-simple"></i> Analytics</h2>
-                <p>We use <strong>Google Analytics</strong> to understand how visitors use the site. This service may
-                    collect:</p>
-                <ul>
-                    <li>Pages visited and time spent</li>
-                    <li>Device type, browser, and operating system</li>
-                    <li>Approximate geographic location (country/city level)</li>
-                    <li>Referral source (how you found the site)</li>
-                </ul>
-                <p>This data is aggregated and anonymized. We do not track individual users or collect personal
-                    information through Analytics.</p>
+                <h2><i class="fa-solid fa-chart-simple"></i> Analytics &amp; Tracking</h2>
+                <p>We do <strong>not</strong> use Google Analytics, advertising trackers, or third-party tracking
+                    cookies. Your browsing activity on KL Material is not profiled or tracked.</p>
             </div>
 
             <div class="privacy-section">
                 <h2><i class="fa-solid fa-database"></i> Supabase</h2>
-                <p>We use <strong>Supabase</strong> to store metadata about materials (such as download counts
-                    and ratings). Supabase may process standard request data (IP address, user agent) as part of normal
-                    operation. No personal accounts or login data are collected.</p>
+                <p>We use <strong>Supabase</strong> to store aggregate metadata about study materials (download counts,
+                    view counts, and anonymous 1–5 star ratings). Supabase may process standard network request data (IP
+                    address, user agent) as part of normal operation. No personal accounts, names, or login data are
+                    collected.</p>
             </div>
 
             <div class="privacy-section">
@@ -233,9 +216,18 @@
             </div>
 
             <div class="privacy-section">
-                <h2><i class="fa-solid fa-cookie-bite"></i> Cookies & Storage</h2>
-                <p>This site uses <strong>localStorage</strong> to remember your theme preference (dark/light mode).
-                    Google Analytics may set cookies for analytics purposes. No advertising cookies are used.</p>
+                <h2><i class="fa-solid fa-cookie-bite"></i> Cookies &amp; Local Browser Storage</h2>
+                <p>This site does not set advertising or analytics cookies. It uses your browser's
+                    <strong>localStorage</strong> and <strong>sessionStorage</strong> strictly on your own device to
+                    save:</p>
+                <ul>
+                    <li>Theme preference (dark/light mode) and PWA install prompt dismissal</li>
+                    <li>Cached study material file listings from GitHub</li>
+                    <li>Your local study tool data (attendance tracker, timetable, flashcards, quick notes, exam
+                        countdown, to-do list, study streak, and study timer)</li>
+                    <li>Session-only rating deduplication so the same file isn't rated repeatedly in one session</li>
+                </ul>
+                <p>All of this local storage stays on your device and is never transmitted to our servers.</p>
             </div>
 
             <div class="privacy-section">
@@ -253,22 +245,28 @@
                 <h2><i class="fa-solid fa-globe"></i> Third-Party Services</h2>
                 <p>This site relies on the following third-party services, each with their own privacy policies:</p>
                 <ul>
-                    <li><strong>Google Analytics</strong> — <a href="https://policies.google.com/privacy"
-                            target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></li>
-                    <li><strong>Supabase</strong> — <a href="https://supabase.com/privacy" target="_blank"
-                            rel="noopener noreferrer">Supabase Privacy</a></li>
-                    <li><strong>GitHub Pages</strong> — <a
+                    <li><strong>Netlify</strong> (site hosting) — <a href="https://www.netlify.com/privacy/"
+                            target="_blank" rel="noopener noreferrer">Netlify Privacy</a></li>
+                    <li><strong>Supabase</strong> (material counts &amp; ratings) — <a href="https://supabase.com/privacy"
+                            target="_blank" rel="noopener noreferrer">Supabase Privacy</a></li>
+                    <li><strong>GitHub</strong> (material storage) — <a
                             href="https://docs.github.com/en/site-policy/privacy-policies" target="_blank"
                             rel="noopener noreferrer">GitHub Privacy</a></li>
-                    <li><strong>jsDelivr CDN</strong> — <a
+                    <li><strong>jsDelivr CDN</strong> (libraries &amp; file fallback) — <a
                             href="https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net" target="_blank"
                             rel="noopener noreferrer">jsDelivr Privacy</a></li>
+                    <li><strong>Google Fonts &amp; Cloudflare cdnjs</strong> (fonts &amp; icons) — <a
+                            href="https://policies.google.com/privacy" target="_blank"
+                            rel="noopener noreferrer">Google Privacy</a> · <a
+                            href="https://www.cloudflare.com/privacypolicy/" target="_blank"
+                            rel="noopener noreferrer">Cloudflare Privacy</a></li>
                 </ul>
             </div>
 
             <div class="privacy-contact">
-                <p>Questions about this policy? Reach out at <a
-                        href="mailto:praveenreddy8942@gmail.com">praveenreddy8942@gmail.com</a></p>
+                <p>Questions about this policy? Reach out via our <a href="contact.html">Contact page</a> or open an
+                    issue on <a href="https://github.com/2500031148/klmaterial/issues" target="_blank"
+                        rel="noopener noreferrer">GitHub</a>.</p>
             </div>
         </div>
     </main>
@@ -300,7 +298,7 @@
                         rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
                     <a href="https://www.instagram.com/praveen_retotal_13" target="_blank" rel="noopener noreferrer"
                         aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="mailto:praveenreddy8942@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    <a href="contact.html" aria-label="Contact"><i class="fas fa-envelope"></i></a>
                 </div>
             </div>
         </div>

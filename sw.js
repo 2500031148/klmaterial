@@ -1,6 +1,6 @@
 // Service Worker for PWA — KL Material
 // Updated for Netlify deployment (root path, no /klmaterial/ prefix)
-const CACHE_NAME = 'klmaterial-v25';
+const CACHE_NAME = 'klmaterial-v26';
 
 const urlsToCache = [
   '/',

@@ -62,11 +62,11 @@
 | Layer | Technology |
 |-------|-----------|
 | Frontend | HTML5, CSS3, Vanilla JavaScript |
-| Hosting | GitHub Pages |
+| Hosting | Netlify |
 | Materials | GitHub repo (LFS for PDFs) |
 | Database | Supabase (downloads, ratings, views) |
-| Analytics | Google Analytics (gtag.js) |
-| Fonts | Google Fonts (Poppins) |
+| Privacy | Zero tracking cookies / no analytics |
+| Fonts | Google Fonts (Outfit / Poppins) |
 | Icons | Font Awesome 6.5 |
 
 ---
