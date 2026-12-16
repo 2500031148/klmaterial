@@ -3,72 +3,278 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="KL Material — Your complete free study hub for KL University CSE students. Access notes, PDFs, roadmaps, and a CGPA calculator for all subjects.">
-    <title>KL Material — Free Study Hub for KL University CSE</title>
+    <meta name="description" content="KL Material — Your complete free study workspace for KL University CSE students. Access notes, PDFs, formulas, flashcards, and academic calculators.">
+    <title>KL Material — Obsidian Study Workspace for KL University CSE</title>
     <link rel="icon" href="icon.svg" type="image/svg+xml">
-<script>(function(){try{var t=localStorage.getItem("klm-theme-v1")||localStorage.getItem("theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t;}}catch(e){}})();</script>
+    <script>(function(){try{var t=localStorage.getItem("klm-theme-v1")||localStorage.getItem("theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t;}}catch(e){}})();</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-/* Index Page Specific Styles */
-.hero { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 20px; padding-top: 40px; }
-/* Announcements Ticker */
-.announcements-section { overflow: hidden; border-radius: 16px; }
-.announcements-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; color: #ff9f0a; text-transform: uppercase; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
-.ticker-track-wrap { overflow: hidden; position: relative; }
-.ticker-track-wrap::before, .ticker-track-wrap::after { content: ''; position: absolute; top: 0; bottom: 0; width: 48px; z-index: 2; pointer-events: none; }
-.ticker-track-wrap::before { left: 0; background: linear-gradient(to right, rgba(10,14,39,0.95), transparent); }
-.ticker-track-wrap::after { right: 0; background: linear-gradient(to left, rgba(10,14,39,0.95), transparent); }
-.ticker-track { display: flex; gap: 16px; width: max-content; animation: ticker-scroll 28s linear infinite; padding: 4px 0; }
-.ticker-track:hover { animation-play-state: paused; }
-.ticker-item { display: inline-flex; align-items: center; gap: 8px; padding: 7px 18px; border-radius: 99px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); font-size: 0.85rem; font-weight: 500; white-space: nowrap; cursor: default; transition: background 0.2s, border-color 0.2s; }
-.ticker-item:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.22); }
-.ticker-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
-@keyframes ticker-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-.eyebrow-pill { padding: 6px 16px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--text-primary); display: inline-flex; align-items: center; gap: 6px; }
-.hero h1 { font-size: 3.5rem; font-weight: 300; letter-spacing: -1.5px; line-height: 1.1; }
-.hero h1 strong { font-weight: 700; }
-.hero p { font-size: 1.25rem; color: var(--text-secondary); font-weight: 400; max-width: 600px; margin-bottom: 12px; }
-.hero-buttons { display: flex; gap: 16px; }
-.search-wrapper { max-width: 480px; width: 100%; margin-top: 16px; }
-.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-.stat-card { padding: 28px 24px; text-align: center; display: flex; flex-direction: column; gap: 8px; }
-.stat-value { font-size: 2.5rem; font-weight: 700; letter-spacing: -1px; color: var(--text-primary); }
-.stat-label { font-size: 0.95rem; font-weight: 500; color: var(--text-secondary); }
-.stat-card { position: relative; overflow: hidden; }
-.stat-card::after { content: ''; position: absolute; top: 0; left: -150%; width: 50%; height: 100%; background: linear-gradient(to right, transparent, rgba(255,255,255,0.15), transparent); transform: skewX(-25deg); z-index: 1; pointer-events: none; transition: left 0.6s ease; }
-.stat-card:hover::after { animation: shimmer 0.8s forwards; }
-@keyframes shimmer { 100% { left: 200%; } }
-.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.feature-card { padding: 32px; display: flex; flex-direction: column; gap: 16px; }
-.feature-icon { width: 56px; height: 56px; border-radius: 16px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; font-size: 28px; margin-bottom: 8px; }
-.feature-card h3 { font-size: 1.5rem; font-weight: 600; }
-.feature-card p { color: var(--text-secondary); font-size: 1rem; line-height: 1.6; flex-grow: 1; }
-.feature-arrow { align-self: flex-start; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; transition: transform 0.3s var(--ease-spring), background 0.3s ease; margin-top: 8px; }
-.feature-card:hover .feature-arrow { transform: translateX(6px); background: rgba(255,255,255,0.2); }
-.quick-access-section { display: flex; flex-direction: column; gap: 20px; }
-.section-title { font-size: 1.5rem; font-weight: 600; padding-left: 8px; }
-.pills-grid { display: flex; flex-wrap: wrap; gap: 12px; }
-.subject-pill { padding: 10px 20px; border-radius: 99px; font-weight: 500; font-size: 0.95rem; cursor: pointer; transition: transform 0.3s var(--ease-spring), background 0.3s ease; }
-.subject-pill:hover { transform: translateY(-2px); background: rgba(255,255,255,0.18); }
-.cta-banner { padding: 48px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 24px; }
-.cta-banner h2 { font-size: 2.25rem; font-weight: 600; }
-.container { padding-top: 120px; gap: 48px; display: flex; flex-direction: column; }
-footer { margin-top: 40px; padding: 40px 24px; text-align: center; display: flex; flex-direction: column; gap: 20px; }
-.footer-logo { font-size: 1.5rem; font-weight: 700; }
-.footer-desc { color: var(--text-secondary); font-size: 1rem; max-width: 500px; margin: 0 auto; line-height: 1.5; }
-.footer-copyright { margin-top: 20px; color: var(--text-muted); font-size: 0.85rem; }
-@media (max-width: 900px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } .features-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 2.8rem; } }
-@media (max-width: 768px) { .hero h1 { font-size: 2.5rem; letter-spacing: -1px; } .hero-buttons { flex-direction: column; width: 100%; max-width: 300px; } .stats-grid { grid-template-columns: 1fr; } }
-</style>
+        /* Obsidian Bento Workspace Layout */
+        .container { padding-top: 104px; gap: 52px; display: flex; flex-direction: column; }
+
+        .hero {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+            padding-top: 24px;
+        }
+        .status-cluster {
+            display: inline-flex;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+        .eyebrow-pill {
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+        }
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+        }
+        .update-pill {
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: #38bdf8;
+            background: rgba(56, 189, 248, 0.10);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+        .update-pill:hover {
+            border-color: rgba(56, 189, 248, 0.5);
+            background: rgba(56, 189, 248, 0.16);
+        }
+        [data-theme="light"] .update-pill {
+            color: #0369a1;
+            background: rgba(2, 132, 199, 0.10);
+            border-color: rgba(2, 132, 199, 0.25);
+        }
+        .hero h1 {
+            font-size: clamp(2.15rem, 4.4vw, 3.4rem);
+            font-weight: 400;
+            letter-spacing: -0.03em;
+            line-height: 1.08;
+            max-width: 780px;
+        }
+        .hero h1 strong {
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff 15%, #38bdf8 85%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        [data-theme="light"] .hero h1 strong {
+            background: linear-gradient(135deg, #0f172a 15%, #0284c7 85%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-sub {
+            font-size: 1.08rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+            max-width: 580px;
+            line-height: 1.55;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 4px;
+        }
+
+        .section-block {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .section-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .section-title {
+            font-size: 1.32rem;
+            font-weight: 600;
+            letter-spacing: -0.015em;
+        }
+        .section-kicker {
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent-sky);
+            margin-bottom: 4px;
+        }
+        .section-link {
+            font-size: 0.86rem;
+            font-weight: 500;
+            color: var(--accent-sky);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .section-link:hover { text-decoration: underline; }
+
+        .semester-label {
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .bento-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .bento-icon-box {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            color: var(--accent-sky);
+            flex-shrink: 0;
+        }
+        [data-theme="light"] .bento-icon-box {
+            background: rgba(2, 132, 199, 0.09);
+            border-color: rgba(2, 132, 199, 0.2);
+            color: #0284c7;
+        }
+        .bento-code {
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 4px 9px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+        }
+        [data-theme="light"] .bento-code {
+            background: rgba(15, 23, 42, 0.05);
+        }
+        .bento-card h3 {
+            font-size: 1.04rem;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+        .bento-card p {
+            color: var(--text-secondary);
+            font-size: 0.86rem;
+            line-height: 1.48;
+            flex: 1;
+        }
+        .bento-card-foot {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent-sky);
+            margin-top: 2px;
+        }
+
+        .cta-banner {
+            padding: 36px 28px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            border-radius: 20px;
+        }
+        .cta-banner h2 {
+            font-size: clamp(1.4rem, 2.6vw, 1.95rem);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+        .cta-banner p {
+            color: var(--text-secondary);
+            max-width: 480px;
+            font-size: 0.94rem;
+            line-height: 1.5;
+        }
+
+        footer {
+            margin-top: 32px;
+            padding: 36px 24px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .footer-logo { font-size: 1.25rem; font-weight: 700; }
+        .footer-desc { color: var(--text-secondary); font-size: 0.92rem; max-width: 480px; margin: 0 auto; line-height: 1.5; }
+        .footer-meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            color: var(--text-muted);
+            font-size: 0.84rem;
+        }
+        .footer-shortcut-btn {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            padding: 5px 12px;
+            border-radius: 99px;
+            font-size: 0.78rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+        .footer-shortcut-btn:hover {
+            border-color: var(--glass-border-focus);
+            color: var(--text-primary);
+        }
+        @media (max-width: 768px) {
+            .container { padding-top: 88px; gap: 38px; }
+            .hero-buttons { width: 100%; max-width: 320px; }
+            .hero-buttons .btn { flex: 1; justify-content: center; }
+        }
+    </style>
     <link rel="stylesheet" href="shared.css">
     <link rel="stylesheet" href="kl-liquid-glass.css">
     <link rel="stylesheet" href="glass-components.css">
 </head>
 <body>
 
-    <!-- 1. Background Blobs -->
     <div class="blobs-container">
         <div class="blob blob-1"></div>
         <div class="blob blob-2"></div>
@@ -76,7 +282,6 @@ footer { margin-top: 40px; padding: 40px 24px; text-align: center; display: flex
         <div class="blob blob-4"></div>
     </div>
 
-    <!-- 2. Sticky Glass Navbar -->
     <nav class="navbar">
         <div class="nav-container">
             <a href="index.html" class="nav-logo">KL Material</a>
@@ -101,182 +306,354 @@ footer { margin-top: 40px; padding: 40px 24px; text-align: center; display: flex
     </nav>
 
     <main class="container">
-        <!-- 3. Hero Section -->
-        <section class="hero stagger-item" style="animation-delay: 0.1s;">
-            <div class="glass-element eyebrow-pill">
-                <span style="color: #00e5a0;">●</span> Live for 2026 Batch
+        <!-- Hero -->
+        <section class="hero stagger-item" style="animation-delay: 0.05s;">
+            <div class="status-cluster">
+                <span class="eyebrow-pill"><span class="status-dot" aria-hidden="true"></span> Live for 2026 Batch</span>
+                <a href="subject.html?sub=COA" class="update-pill">Latest Update &middot; COA Unit 4 &amp; DM Mid-2</a>
             </div>
-            <h1>Your <strong>complete</strong> study hub for CSE</h1>
-            <p>Free study materials, curated roadmaps, and resources exactly for KL University CSE students.</p>
-            
+
+            <h1>Your <strong>complete</strong> CSE study workspace</h1>
+            <p class="hero-sub">Instant preview notes, past papers, formula sheets, and semester calculators built specifically for KL University students.</p>
+
+            <button type="button" class="cmd-trigger-bar" data-cmd-open aria-label="Open global command search">
+                <span class="cmd-trigger-left">
+                    <span id="heroCmdIcon" aria-hidden="true">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+                    </span>
+                    <span class="cmd-trigger-text">Search subjects, notes, formulas…</span>
+                </span>
+                <kbd class="cmd-trigger-kbd">⌘K</kbd>
+            </button>
+
             <div class="hero-buttons">
                 <a href="materials.html" class="btn btn-primary">
-                    Browse Materials 
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    Browse Materials
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
                 </a>
-                <a href="roadmap.html" class="btn glass-element btn-glass">
-                    View Roadmap
+                <a href="roadmap.html" class="btn glass-element btn-glass">4-Year Roadmap</a>
+            </div>
+
+            <div class="bento-stats-bar" aria-label="Platform highlights">
+                <div class="bento-stat-pill"><strong>9</strong> Subjects</div>
+                <div class="bento-stat-pill"><strong>100+</strong> Materials</div>
+                <div class="bento-stat-pill"><strong>4-Year</strong> Roadmap</div>
+                <div class="bento-stat-pill"><strong>100%</strong> Free</div>
+            </div>
+        </section>
+
+        <!-- Dynamic Continue Studying & Pinned Materials -->
+        <section class="section-block" id="resumeSection" hidden>
+            <div class="section-head">
+                <div>
+                    <div class="section-kicker">Your Workspace</div>
+                    <h2 class="section-title">Continue Studying &amp; Pinned</h2>
+                </div>
+                <a href="materials.html" class="section-link">Manage in Materials</a>
+            </div>
+            <div class="resume-strip" id="resumeStrip"></div>
+        </section>
+
+        <!-- 9-Subject Obsidian Bento Grid -->
+        <section class="section-block stagger-item" style="animation-delay: 0.15s;">
+            <div class="section-head">
+                <div>
+                    <div class="section-kicker">1st Year Curriculum</div>
+                    <h2 class="section-title">Subjects &amp; Course Libraries</h2>
+                </div>
+                <a href="materials.html" class="section-link">Filter all subjects</a>
+            </div>
+
+            <div class="semester-label">Semester 1 &middot; Odd</div>
+            <div class="bento-grid">
+                <a href="subject.html?sub=BEEC" class="bento-card">
+                    <div class="bento-card-top">
+                        <span class="bento-icon-box" data-sub-icon="BEEC" aria-hidden="true"></span>
+                        <span class="bento-code">BEEC</span>
+                    </div>
+                    <h3>Basic Electrical &amp; Electronic Circuits</h3>
+                    <p>Circuit laws, AC networks, diodes, transistors, and lab sheets.</p>
+                    <span class="bento-card-foot">Open Library</span>
+                </a>
+                <a href="subject.html?sub=DM" class="bento-card">
+                    <div class="bento-card-top">
+                        <span class="bento-icon-box" data-sub-icon="DM" aria-hidden="true"></span>
+                        <span class="bento-code">DM</span>
+                    </div>
+                    <h3>Discrete Mathematics</h3>
+                    <p>Propositional logic, combinatorics, relations, and graph theory.</p>
+                    <span class="bento-card-foot">Open Library</span>
+                </a>
+                <a href="subject.html?sub=PSC" class="bento-card">
+                    <div class="bento-card-top">
+                        <span class="bento-icon-box" data-sub-icon="PSC" aria-hidden="true"></span>
+                        <span class="bento-code">PSC</span>
+                    </div>
+                    <h3>Problem Solving Through C</h3>
+                    <p>Pointers, arrays, recursion, file handling, and mid question banks.</p>
+                    <span class="bento-card-foot">Open Library</span>
+                </a>
+                <a href="subject.html?sub=DSD" class="bento-card">
+                    <div class="bento-card-top">
+                        <span class="bento-icon-box" data-sub-icon="DSD" aria-hidden="true"></span>
+                        <span class="bento-code">DSD</span>
+                    </div>
+                    <h3>Digital System Design</h3>
+                    <p>K-maps, combinational logic, flip-flops, counters, and state machines.</p>
+                    <span class="bento-card-foot">Open Library</span>
                 </a>
             </div>
 
-            <div class="search-wrapper">
-                <input type="text" id="heroSearch" class="glass-element glass-input" placeholder="Search subjects, topics, notes..." autocomplete="off">
+            <div class="semester-label" style="margin-top: 8px;">Semester 2 &middot; Even</div>
+            <div class="bento-grid-3">
+                <a href="subject.html?sub=PP" class="bento-card">
+                    <div class="bento-card-top">
+                        <span class="bento-icon-box" data-sub-icon="PP" aria-hidden="true"></span>
+                        <span class="bento-code">PP</span>
+                    </div>
+                    <h3>Python Programming</h3>
+                    <p>Data types, OOP, modules, exception handling, and lab records.</p>
+                    <span class="bento-card-foot">Open Library</span>
+                </a>
+                <a href="subject.html?sub=LACE" class="bento-card">
+                    <div class="bento-card-top">
+                        <span class="bento-icon-box" data-sub-icon="LACE" aria-hidden="true"></span>
+                        <span class="bento-code">LACE</span>
+                    </div>
+                    <h3>Linear Algebra &amp; Calculus</h3>
+                    <p>Matrices, eigenvalues, partial derivatives, and vector calculus.</p>
+                    <span class="bento-card-foot">Open Library</span>
+                </a>
+                <a href="subject.html?sub=DS" class="bento-card">
+                    <div class="bento-card-top">
+                        <span class="bento-icon-box" data-sub-icon="DS" aria-hidden="true"></span>
+                        <span class="bento-code">DS</span>
+                    </div>
+                    <h3>Data Structures</h3>
+                    <p>Linked lists, stacks, queues, trees, heaps, and graph traversals.</p>
+                    <span class="bento-card-foot">Open Library</span>
+                </a>
+                <a href="subject.html?sub=FIS" class="bento-card">
+                    <div class="bento-card-top">
+                        <span class="bento-icon-box" data-sub-icon="FIS" aria-hidden="true"></span>
+                        <span class="bento-code">FIS</span>
+                    </div>
+                    <h3>Fundamentals of IoT &amp; Sensors</h3>
+                    <p>Sensor interfacing, microcontrollers, protocols, and lab experiments.</p>
+                    <span class="bento-card-foot">Open Library</span>
+                </a>
+                <a href="subject.html?sub=COA" class="bento-card bento-span-2">
+                    <div class="bento-card-top">
+                        <span class="bento-icon-box" data-sub-icon="COA" aria-hidden="true"></span>
+                        <span class="bento-code">COA</span>
+                    </div>
+                    <h3>Computer Organization &amp; Architecture</h3>
+                    <p>Instruction cycles, addressing modes, pipelining, cache memory, and Unit 4 updates.</p>
+                    <span class="bento-card-foot">Open Library</span>
+                </a>
             </div>
         </section>
 
-        <!-- 4. Stats Row -->
-        <section class="stats-grid stagger-item" style="animation-delay: 0.2s;">
-            <div class="glass-element glass-card stat-card">
-                <div class="stat-value">9</div>
-                <div class="stat-label">Subjects</div>
-            </div>
-            <div class="glass-element glass-card stat-card">
-                <div class="stat-value">100+</div>
-                <div class="stat-label">Materials</div>
-            </div>
-            <div class="glass-element glass-card stat-card">
-                <div class="stat-value">4 Year</div>
-                <div class="stat-label">Roadmap</div>
-            </div>
-            <div class="glass-element glass-card stat-card">
-                <div class="stat-value">1000+</div>
-                <div class="stat-label">Students</div>
-            </div>
-        </section>
-
-        <!-- 4.5 Announcements Ticker -->
-        <section class="glass glass-card announcements-section stagger" style="padding:20px 24px;animation-delay:0.25s">
-            <div class="announcements-label">📢 <span>Latest Updates</span></div>
-            <div class="ticker-track-wrap">
-                <div class="ticker-track" id="announcementsTicker">
-                    <div class="ticker-item"><span class="ticker-dot" style="background:#30d158"></span>COA materials updated for Unit 4</div>
-                    <div class="ticker-item"><span class="ticker-dot" style="background:#2060ff"></span>DM Question Bank — Mid-2 added</div>
-                    <div class="ticker-item"><span class="ticker-dot" style="background:#ff9f0a"></span>DS Practicals batch updated</div>
-                    <div class="ticker-item"><span class="ticker-dot" style="background:#8020ff"></span>Python Unit 5 notes live</div>
-                    <div class="ticker-item"><span class="ticker-dot" style="background:#00e5a0"></span>Attendance Tracker feature added!</div>
-                    <div class="ticker-item"><span class="ticker-dot" style="background:#ff5520"></span>BEEC formula sheet uploaded</div>
-                    <div class="ticker-item"><span class="ticker-dot" style="background:#30d158"></span>PSC mid papers 2025 available</div>
-                    <div class="ticker-item"><span class="ticker-dot" style="background:#2060ff"></span>COA materials updated for Unit 4</div>
-                    <div class="ticker-item"><span class="ticker-dot" style="background:#ff9f0a"></span>DM Question Bank — Mid-2 added</div>
-                    <div class="ticker-item"><span class="ticker-dot" style="background:#8020ff"></span>DS Practicals batch updated</div>
-                    <div class="ticker-item"><span class="ticker-dot" style="background:#00e5a0"></span>Python Unit 5 notes live</div>
-                    <div class="ticker-item"><span class="ticker-dot" style="background:#ff5520"></span>Attendance Tracker feature added!</div>
-                    <div class="ticker-item"><span class="ticker-dot" style="background:#30d158"></span>BEEC formula sheet uploaded</div>
-                    <div class="ticker-item"><span class="ticker-dot" style="background:#2060ff"></span>PSC mid papers 2025 available</div>
+        <!-- Academic Toolkit Bento -->
+        <section class="section-block stagger-item" style="animation-delay: 0.25s;">
+            <div class="section-head">
+                <div>
+                    <div class="section-kicker">Student Utilities</div>
+                    <h2 class="section-title">Academic Toolkit</h2>
                 </div>
             </div>
-        </section>
-
-        <!-- 5. Feature Cards -->
-        <section class="features-grid stagger-item" style="animation-delay: 0.3s;">
-            <a href="materials.html" class="glass-element glass-card feature-card">
-                <div class="feature-icon">📚</div>
-                <h3>Materials Hub</h3>
-                <p>Notes, PDFs and curated resources precisely grouped by subject to streamline your semester preparation.</p>
-                <div class="feature-arrow">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                </div>
-            </a>
-            
-            <a href="roadmap.html" class="glass-element glass-card feature-card">
-                <div class="feature-icon">🗺️</div>
-                <h3>Career Roadmap</h3>
-                <p>A comprehensive 4-year B.Tech CSE learning path detailing critical technical milestones and skill development.</p>
-                <div class="feature-arrow">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                </div>
-            </a>
-
-            <a href="cgpa.html" class="glass-element glass-card feature-card">
-                <div class="feature-icon">🧮</div>
-                <h3>CGPA Calculator</h3>
-                <p>Tailored KL University 10-point grade scale calculator. Accurately predict your semester performance instantly.</p>
-                <div class="feature-arrow">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                </div>
-            </a>
-        </section>
-
-        <!-- 6. Quick Access -->
-        <section class="quick-access-section stagger-item" style="animation-delay: 0.4s;">
-            <h2 class="section-title">Quick Access</h2>
-            <div class="pills-grid">
-                <a href="subject.html?sub=BEEC" class="glass-element subject-pill">BEEC</a>
-                <a href="subject.html?sub=DM" class="glass-element subject-pill">Discrete Math</a>
-                <a href="subject.html?sub=DSD" class="glass-element subject-pill">DSD</a>
-                <a href="subject.html?sub=PSC" class="glass-element subject-pill">PSC</a>
-                <a href="subject.html?sub=PP" class="glass-element subject-pill">Python</a>
-                <a href="subject.html?sub=LACE" class="glass-element subject-pill">LACE</a>
-                <a href="subject.html?sub=DS" class="glass-element subject-pill">Data Structures</a>
-                <a href="subject.html?sub=FIS" class="glass-element subject-pill">FIS</a>
-                <a href="subject.html?sub=COA" class="glass-element subject-pill">COA</a>
+            <div class="bento-grid">
+                <a href="materials.html" class="bento-card">
+                    <div class="bento-card-top">
+                        <span class="bento-icon-box" data-ui-icon="folder" aria-hidden="true"></span>
+                        <span class="bento-code">HUB</span>
+                    </div>
+                    <h3>Materials Hub</h3>
+                    <p>Filter subjects by year, semester, or keyword across the repository.</p>
+                </a>
+                <a href="cgpa.html" class="bento-card">
+                    <div class="bento-card-top">
+                        <span class="bento-icon-box" data-ui-icon="calculator" aria-hidden="true"></span>
+                        <span class="bento-code">GPA</span>
+                    </div>
+                    <h3>CGPA Calculator</h3>
+                    <p>KL University 10-point grading scale SGPA and cumulative CGPA planner.</p>
+                </a>
+                <a href="attendance.html" class="bento-card">
+                    <div class="bento-card-top">
+                        <span class="bento-icon-box" data-ui-icon="check" aria-hidden="true"></span>
+                        <span class="bento-code">LTPS</span>
+                    </div>
+                    <h3>Attendance Tracker</h3>
+                    <p>Track LTPS component percentages and calculate safe classes to miss.</p>
+                </a>
+                <a href="marks.html" class="bento-card">
+                    <div class="bento-card-top">
+                        <span class="bento-icon-box" data-ui-icon="calculator" aria-hidden="true"></span>
+                        <span class="bento-code">MKS</span>
+                    </div>
+                    <h3>Marks Predictor</h3>
+                    <p>Estimate internal scores and exact semester marks needed for each grade.</p>
+                </a>
+                <a href="formulas.html" class="bento-card">
+                    <div class="bento-card-top">
+                        <span class="bento-icon-box" data-ui-icon="book" aria-hidden="true"></span>
+                        <span class="bento-code">EQN</span>
+                    </div>
+                    <h3>Formula Sheet</h3>
+                    <p>Fast revision equations for LACE, BEEC, DM, DS, and COA.</p>
+                </a>
+                <a href="flashcards.html" class="bento-card">
+                    <div class="bento-card-top">
+                        <span class="bento-icon-box" data-ui-icon="layers" aria-hidden="true"></span>
+                        <span class="bento-code">REC</span>
+                    </div>
+                    <h3>Flashcards</h3>
+                    <p>Active recall study decks with offline local persistence.</p>
+                </a>
+                <a href="timetable.html" class="bento-card">
+                    <div class="bento-card-top">
+                        <span class="bento-icon-box" data-ui-icon="calendar" aria-hidden="true"></span>
+                        <span class="bento-code">TTB</span>
+                    </div>
+                    <h3>Timetable Builder</h3>
+                    <p>Organize weekly class slots and lab sections cleanly in one grid.</p>
+                </a>
+                <a href="roadmap.html" class="bento-card">
+                    <div class="bento-card-top">
+                        <span class="bento-icon-box" data-ui-icon="compass" aria-hidden="true"></span>
+                        <span class="bento-code">MAP</span>
+                    </div>
+                    <h3>Career Roadmap</h3>
+                    <p>Structured 4-year B.Tech CSE milestones from foundations to placements.</p>
+                </a>
             </div>
         </section>
 
-        <!-- 7. CTA Banner -->
-        <section class="glass-element glass-card cta-banner stagger-item" style="animation-delay: 0.5s;">
+        <!-- CTA Banner -->
+        <section class="glass-element cta-banner stagger-item" style="animation-delay: 0.3s;">
             <h2>Ready to ace your semester?</h2>
-            <a href="materials.html" class="btn btn-primary">
-                Get Started Now
-            </a>
+            <p>Jump straight into any subject library, preview PDFs in-browser, and pin files for quick exam revision.</p>
+            <a href="materials.html" class="btn btn-primary">Explore All Materials</a>
         </section>
     </main>
 
-    <!-- 8. Footer -->
-    <footer class="glass-element" style="border-radius: 40px 40px 0 0; border-bottom: none;">
+    <footer class="glass-element" style="border-radius: 32px 32px 0 0; border-bottom: none;">
         <div class="footer-logo">KL Material</div>
-        <p class="footer-desc">Your complete study hub for CSE materials, roadmaps, and resources — always free, always accessible.</p>
-        
+        <p class="footer-desc">Your complete study workspace for CSE materials, roadmaps, and academic utilities — always free, always accessible.</p>
         <div class="footer-links">
             <a href="materials.html">Materials</a>
             <a href="roadmap.html">Roadmap</a>
             <a href="cgpa.html">CGPA Calc</a>
             <a href="attendance.html">Attendance</a>
             <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
             <a href="privacy.html">Privacy</a>
         </div>
-        
-        <div class="footer-copyright">
-            &copy; 2026 Praveen Reddy &middot; Made with ❤️ for KL University students
+        <div class="footer-meta-row">
+            <span>&copy; 2026 Praveen Reddy &middot; Built for KL University students</span>
+            <button type="button" class="footer-shortcut-btn" onclick="if(window.KLShortcuts)window.KLShortcuts.open()">
+                <span>Keyboard Shortcuts</span>
+                <kbd class="mono">?</kbd>
+            </button>
         </div>
     </footer>
 
-    <!-- 9. Scroll-to-Top Button -->
-    <button class="glass-element scroll-top" id="scrollTopBtn" onclick="window.scrollTo(0, 0)">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    <button class="glass-element scroll-top" id="scrollTopBtn" aria-label="Scroll to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
     </button>
 
-    <!-- Javascript Interactions -->
     <script>
-        // Trigger Staggered Entrance Animations on Load
         document.addEventListener('DOMContentLoaded', () => {
-            const staggerItems = document.querySelectorAll('.stagger-item');
-            staggerItems.forEach(item => {
-                item.classList.add('animate-in');
-            });
+            document.querySelectorAll('.stagger-item').forEach(el => el.classList.add('animate-in'));
 
-            // Hero Search — navigate to materials page on Enter
-            const heroSearch = document.getElementById('heroSearch');
-            if (heroSearch) {
-                heroSearch.addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter') {
-                        const q = heroSearch.value.trim();
-                        if (q) {
-                            window.location.href = 'materials.html?search=' + encodeURIComponent(q);
-                        } else {
-                            window.location.href = 'materials.html';
-                        }
-                    }
+            // Hydrate crisp inline SVG icons
+            if (window.KLIcons) {
+                document.querySelectorAll('[data-sub-icon]').forEach(el => {
+                    el.innerHTML = window.KLIcons.subject(el.getAttribute('data-sub-icon'), 19);
                 });
+                document.querySelectorAll('[data-ui-icon]').forEach(el => {
+                    el.innerHTML = window.KLIcons.ui(el.getAttribute('data-ui-icon'), 19);
+                });
+            }
+
+            // Populate Continue Studying & Pinned strip when non-empty
+            const resumeSection = document.getElementById('resumeSection');
+            const resumeStrip = document.getElementById('resumeStrip');
+            if (resumeSection && resumeStrip && window.KLStore) {
+                const recents = window.KLStore.getRecents();
+                const bookmarks = window.KLStore.getBookmarks();
+                const seen = new Set();
+                const entries = [];
+
+                bookmarks.slice(0, 4).forEach(b => {
+                    const key = b.folder + '/' + b.name;
+                    if (seen.has(key)) return;
+                    seen.add(key);
+                    entries.push({
+                        kind: 'Pinned',
+                        folder: b.folder,
+                        title: b.name.replace(/_/g, ' '),
+                        url: 'subject.html?sub=' + encodeURIComponent(b.folder) + '&preview=' + encodeURIComponent(b.name)
+                    });
+                });
+
+                recents.slice(0, 4).forEach(r => {
+                    const key = r.folder + '/' + (r.name || '');
+                    if (seen.has(key)) return;
+                    seen.add(key);
+                    const isFile = r.type === 'file' && r.name;
+                    entries.push({
+                        kind: 'Recent',
+                        folder: r.folder,
+                        title: isFile ? r.name.replace(/_/g, ' ') : (r.folder + ' Library'),
+                        url: isFile
+                            ? 'subject.html?sub=' + encodeURIComponent(r.folder) + '&preview=' + encodeURIComponent(r.name)
+                            : 'subject.html?sub=' + encodeURIComponent(r.folder)
+                    });
+                });
+
+                if (entries.length > 0) {
+                    resumeSection.hidden = false;
+                    entries.slice(0, 6).forEach(entry => {
+                        const a = document.createElement('a');
+                        a.className = 'resume-chip';
+                        a.href = entry.url;
+                        const icon = document.createElement('span');
+                        icon.className = 'resume-chip-icon';
+                        icon.setAttribute('aria-hidden', 'true');
+                        if (window.KLIcons) {
+                            icon.innerHTML = entry.kind === 'Pinned'
+                                ? window.KLIcons.ui('bookmark-filled', 16)
+                                : window.KLIcons.subject(entry.folder, 16);
+                        }
+                        const body = document.createElement('div');
+                        body.className = 'resume-chip-text';
+                        const t = document.createElement('div');
+                        t.className = 'resume-chip-title';
+                        t.textContent = entry.title;
+                        const sub = document.createElement('div');
+                        sub.className = 'resume-chip-sub';
+                        sub.textContent = entry.kind + ' · ' + entry.folder;
+                        body.appendChild(t);
+                        body.appendChild(sub);
+                        a.appendChild(icon);
+                        a.appendChild(body);
+                        resumeStrip.appendChild(a);
+                    });
+                }
             }
         });
     </script>
 
-<script defer src="ui.js"></script>
-<script defer fetchpriority="low" src="advanced-features.js"></script>
-<script defer fetchpriority="low" src="chatbot.js"></script>
-<script defer fetchpriority="low" src="shortcuts.js"></script>
-<script defer src="nav-dropdown.js"></script>
-<script defer src="theme-toggle.js"></script>
+    <script defer src="icons.js"></script>
+    <script defer src="study-store.js"></script>
+    <script defer src="command-palette.js"></script>
+    <script defer src="ui.js"></script>
+    <script defer fetchpriority="low" src="advanced-features.js"></script>
+    <script defer fetchpriority="low" src="chatbot.js"></script>
+    <script defer fetchpriority="low" src="shortcuts.js"></script>
+    <script defer src="nav-dropdown.js"></script>
+    <script defer src="theme-toggle.js"></script>
 </body>
 </html>

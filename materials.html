@@ -9,21 +9,41 @@
 <script>(function(){try{var t=localStorage.getItem("klm-theme-v1")||localStorage.getItem("theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t;}}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Materials Page Specific Styles */
-.stats-pills { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
-.pill { padding: 6px 16px; border-radius: 999px; font-size: 14px; font-weight: 500; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); }
-.filter-bar { padding: 24px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap: 16px; margin-bottom: 40px; border-radius: 24px; align-items: center; }
+.stats-pills { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+.pill { padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; background: var(--glass-bg); border: 1px solid var(--glass-border); color: var(--text-secondary); }
+.pinned-section { margin-bottom: 24px; }
+.pinned-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 12px; }
+.pinned-title { font-size: 1rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+.pinned-chip-row { position: relative; }
+.pinned-unpin {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.pinned-unpin:hover { color: #f87171; background: rgba(248, 113, 113, 0.12); }
+
+.filter-bar { padding: 18px 20px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap: 12px; margin-bottom: 28px; border-radius: 18px; align-items: center; }
 @media(max-width: 900px) { .filter-bar { grid-template-columns: 1fr 1fr; } }
 @media(max-width: 600px) { .filter-bar { grid-template-columns: 1fr; } .filter-bar #searchSubject { grid-column: 1; } }
-.cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
-.sub-card { padding: 32px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; position: relative; overflow: hidden; }
-.sub-card .pill { background: rgba(255,255,255,0.15); color: var(--text-primary); margin-bottom: 8px; }
-.sub-card h3 { font-size: 1.4rem; font-weight: 600; }
-.sub-card p { color: var(--text-secondary); flex-grow: 1; font-size: 0.95rem; line-height: 1.5; }
-.sub-card::after { content: ''; position: absolute; top: 0; left: -150%; width: 50%; height: 100%; background: linear-gradient(to right, transparent, rgba(255,255,255,.2), transparent); transform: skewX(-25deg); z-index: 1; pointer-events: none; transition: left .5s ease; }
-.sub-card:hover::after { left: 200%; }
+
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+.sub-card { padding: 22px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; position: relative; overflow: hidden; }
+.sub-card-top { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.sub-icon-box { width: 38px; height: 38px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.22); color: var(--accent-sky); flex-shrink: 0; }
+[data-theme="light"] .sub-icon-box { background: rgba(2, 132, 199, 0.09); border-color: rgba(2, 132, 199, 0.2); color: #0284c7; }
+.sub-card .pill { margin-bottom: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.74rem; }
+.sub-card h3 { font-size: 1.15rem; font-weight: 600; line-height: 1.3; }
+.sub-card p { color: var(--text-secondary); flex-grow: 1; font-size: 0.9rem; line-height: 1.5; }
+.sub-meta-row { font-size: 0.76rem; color: var(--text-muted); font-weight: 500; }
 </style>
     <link rel="stylesheet" href="shared.css">
     <link rel="stylesheet" href="kl-liquid-glass.css">
@@ -61,19 +81,31 @@
         </div>
     </nav>
 
-    <header class="page-header stagger" style="animation-delay:0.1s">
+    <header class="page-header stagger" style="animation-delay:0.08s">
         <h1 class="page-title">CSE Study Materials</h1>
-        <p class="page-subtitle">Access comprehensive study resources for your engineering journey</p>
+        <p class="page-subtitle">Organized unit notes, question banks, and lab manuals across all 1st Year CSE courses</p>
         <div class="stats-pills">
-            <div class="pill">100+ Materials</div>
-            <div class="pill">9 Subjects</div>
-            <div class="pill">Free Access</div>
+            <div class="pill tabular-nums">100+ Materials</div>
+            <div class="pill tabular-nums">9 Subjects</div>
+            <div class="pill">Instant Preview</div>
+            <button type="button" class="pill" data-cmd-open style="cursor:pointer;color:var(--accent-sky)">Quick Search <span class="mono">⌘K</span></button>
         </div>
     </header>
 
     <main class="container">
-        <div class="glass filter-bar stagger" style="animation-delay:0.2s">
-            <input type="text" id="searchSubject" class="glass-input" placeholder="Search subjects...">
+        <!-- Pinned Materials Strip -->
+        <section class="pinned-section" id="pinnedStrip" hidden>
+            <div class="pinned-head">
+                <h2 class="pinned-title">
+                    <span id="pinnedTitleIcon" aria-hidden="true"></span>
+                    <span>Pinned Materials</span>
+                </h2>
+            </div>
+            <div class="resume-strip" id="pinnedGrid"></div>
+        </section>
+
+        <div class="glass filter-bar stagger" style="animation-delay:0.15s">
+            <input type="text" id="searchSubject" class="glass-input" placeholder="Filter subjects by name, code, or topic…">
             <select id="yearFilter" class="glass-input"><option value="all">All Years</option><option value="1">1st Year</option><option value="2">2nd Year</option><option value="3">3rd Year</option><option value="4">4th Year</option></select>
             <select id="semFilter" class="glass-input"><option value="all">All Semesters</option><option value="odd">Odd Sem</option><option value="even">Even Sem</option></select>
             <select id="typeFilter" class="glass-input"><option value="all">All Subjects</option><option value="core">Core</option><option value="elective">Elective</option></select>
@@ -81,92 +113,184 @@
         </div>
 
         <div class="cards-grid">
-            <div class="glass glass-card sub-card stagger" data-year="1" data-sem="odd" data-type="core" style="animation-delay:0.3s">
-                <span class="pill">BEEC</span>
-                <h3>Basic Electrical & Electronics</h3>
-                <p>Circuits, electronics fundamentals</p>
-                <a href="subject.html?sub=BEEC" class="btn btn-glass" style="width:100%;text-align:center;margin-top:8px;text-decoration:none">View Materials &rarr;</a>
+            <div class="glass bento-card sub-card stagger" data-year="1" data-sem="odd" data-type="core" style="animation-delay:0.2s">
+                <div class="sub-card-top">
+                    <span class="sub-icon-box" data-sub-icon="BEEC" aria-hidden="true"></span>
+                    <span class="pill">BEEC</span>
+                </div>
+                <h3>Basic Electrical &amp; Electronic Circuits</h3>
+                <p>Circuits, AC networks, diodes, transistors, and electronics fundamentals</p>
+                <div class="sub-meta-row">1st Year &middot; Odd Sem</div>
+                <a href="subject.html?sub=BEEC" class="btn btn-glass" style="width:100%;text-align:center;margin-top:4px;text-decoration:none">View Materials &rarr;</a>
             </div>
-            <div class="glass glass-card sub-card stagger" data-year="1" data-sem="odd" data-type="core" style="animation-delay:0.35s">
-                <span class="pill">DM</span>
+            <div class="glass bento-card sub-card stagger" data-year="1" data-sem="odd" data-type="core" style="animation-delay:0.24s">
+                <div class="sub-card-top">
+                    <span class="sub-icon-box" data-sub-icon="DM" aria-hidden="true"></span>
+                    <span class="pill">DM</span>
+                </div>
                 <h3>Discrete Mathematics</h3>
-                <p>Logic, sets, graph theory</p>
-                <a href="subject.html?sub=DM" class="btn btn-glass" style="width:100%;text-align:center;margin-top:8px;text-decoration:none">View Materials &rarr;</a>
+                <p>Propositional logic, sets, relations, combinatorics, and graph theory</p>
+                <div class="sub-meta-row">1st Year &middot; Odd Sem</div>
+                <a href="subject.html?sub=DM" class="btn btn-glass" style="width:100%;text-align:center;margin-top:4px;text-decoration:none">View Materials &rarr;</a>
             </div>
-            <div class="glass glass-card sub-card stagger" data-year="1" data-sem="odd" data-type="core" style="animation-delay:0.4s">
-                <span class="pill">DSD</span>
+            <div class="glass bento-card sub-card stagger" data-year="1" data-sem="odd" data-type="core" style="animation-delay:0.28s">
+                <div class="sub-card-top">
+                    <span class="sub-icon-box" data-sub-icon="DSD" aria-hidden="true"></span>
+                    <span class="pill">DSD</span>
+                </div>
                 <h3>Digital System Design</h3>
-                <p>Logic gates, flip-flops, circuits</p>
-                <a href="subject.html?sub=DSD" class="btn btn-glass" style="width:100%;text-align:center;margin-top:8px;text-decoration:none">View Materials &rarr;</a>
+                <p>K-maps, logic gates, flip-flops, counters, and sequential circuits</p>
+                <div class="sub-meta-row">1st Year &middot; Odd Sem</div>
+                <a href="subject.html?sub=DSD" class="btn btn-glass" style="width:100%;text-align:center;margin-top:4px;text-decoration:none">View Materials &rarr;</a>
             </div>
-            <div class="glass glass-card sub-card stagger" data-year="1" data-sem="odd" data-type="core" style="animation-delay:0.45s">
-                <span class="pill">PSC</span>
-                <h3>Problem Solving with C</h3>
-                <p>C programming fundamentals</p>
-                <a href="subject.html?sub=PSC" class="btn btn-glass" style="width:100%;text-align:center;margin-top:8px;text-decoration:none">View Materials &rarr;</a>
+            <div class="glass bento-card sub-card stagger" data-year="1" data-sem="odd" data-type="core" style="animation-delay:0.32s">
+                <div class="sub-card-top">
+                    <span class="sub-icon-box" data-sub-icon="PSC" aria-hidden="true"></span>
+                    <span class="pill">PSC</span>
+                </div>
+                <h3>Problem Solving Through C</h3>
+                <p>C programming fundamentals, pointers, arrays, and file handling</p>
+                <div class="sub-meta-row">1st Year &middot; Odd Sem</div>
+                <a href="subject.html?sub=PSC" class="btn btn-glass" style="width:100%;text-align:center;margin-top:4px;text-decoration:none">View Materials &rarr;</a>
             </div>
-            <div class="glass glass-card sub-card stagger" data-year="1" data-sem="even" data-type="core" style="animation-delay:0.5s">
-                <span class="pill">PP</span>
+            <div class="glass bento-card sub-card stagger" data-year="1" data-sem="even" data-type="core" style="animation-delay:0.36s">
+                <div class="sub-card-top">
+                    <span class="sub-icon-box" data-sub-icon="PP" aria-hidden="true"></span>
+                    <span class="pill">PP</span>
+                </div>
                 <h3>Python Programming</h3>
-                <p>Python basics to advanced</p>
-                <a href="subject.html?sub=PP" class="btn btn-glass" style="width:100%;text-align:center;margin-top:8px;text-decoration:none">View Materials &rarr;</a>
+                <p>Python syntax, functions, OOP, modules, and problem sets</p>
+                <div class="sub-meta-row">1st Year &middot; Even Sem</div>
+                <a href="subject.html?sub=PP" class="btn btn-glass" style="width:100%;text-align:center;margin-top:4px;text-decoration:none">View Materials &rarr;</a>
             </div>
-            <div class="glass glass-card sub-card stagger" data-year="1" data-sem="even" data-type="core" style="animation-delay:0.55s">
-                <span class="pill">LACE</span>
-                <h3>Linear Algebra & Calculus</h3>
-                <p>Matrices, derivatives, integrals</p>
-                <a href="subject.html?sub=LACE" class="btn btn-glass" style="width:100%;text-align:center;margin-top:8px;text-decoration:none">View Materials &rarr;</a>
+            <div class="glass bento-card sub-card stagger" data-year="1" data-sem="even" data-type="core" style="animation-delay:0.4s">
+                <div class="sub-card-top">
+                    <span class="sub-icon-box" data-sub-icon="LACE" aria-hidden="true"></span>
+                    <span class="pill">LACE</span>
+                </div>
+                <h3>Linear Algebra &amp; Calculus</h3>
+                <p>Matrices, eigenvalues, derivatives, multiple integrals, and vector calculus</p>
+                <div class="sub-meta-row">1st Year &middot; Even Sem</div>
+                <a href="subject.html?sub=LACE" class="btn btn-glass" style="width:100%;text-align:center;margin-top:4px;text-decoration:none">View Materials &rarr;</a>
             </div>
-            <div class="glass glass-card sub-card stagger" data-year="1" data-sem="even" data-type="core" style="animation-delay:0.6s">
-                <span class="pill">DS</span>
+            <div class="glass bento-card sub-card stagger" data-year="1" data-sem="even" data-type="core" style="animation-delay:0.44s">
+                <div class="sub-card-top">
+                    <span class="sub-icon-box" data-sub-icon="DS" aria-hidden="true"></span>
+                    <span class="pill">DS</span>
+                </div>
                 <h3>Data Structures</h3>
-                <p>Arrays, trees, graphs, algorithms</p>
-                <a href="subject.html?sub=DS" class="btn btn-glass" style="width:100%;text-align:center;margin-top:8px;text-decoration:none">View Materials &rarr;</a>
+                <p>Arrays, linked lists, stacks, queues, trees, graphs, and algorithms</p>
+                <div class="sub-meta-row">1st Year &middot; Even Sem</div>
+                <a href="subject.html?sub=DS" class="btn btn-glass" style="width:100%;text-align:center;margin-top:4px;text-decoration:none">View Materials &rarr;</a>
             </div>
-            <div class="glass glass-card sub-card stagger" data-year="1" data-sem="even" data-type="core" style="animation-delay:0.65s">
-                <span class="pill">FIS</span>
-                <h3>Foundations of Information Security</h3>
-                <p>Cryptography, security basics</p>
-                <a href="subject.html?sub=FIS" class="btn btn-glass" style="width:100%;text-align:center;margin-top:8px;text-decoration:none">View Materials &rarr;</a>
+            <div class="glass bento-card sub-card stagger" data-year="1" data-sem="even" data-type="core" style="animation-delay:0.48s">
+                <div class="sub-card-top">
+                    <span class="sub-icon-box" data-sub-icon="FIS" aria-hidden="true"></span>
+                    <span class="pill">FIS</span>
+                </div>
+                <h3>Fundamentals of IoT &amp; Sensors</h3>
+                <p>IoT sensors, actuators, microcontroller architecture, and interfacing</p>
+                <div class="sub-meta-row">1st Year &middot; Even Sem</div>
+                <a href="subject.html?sub=FIS" class="btn btn-glass" style="width:100%;text-align:center;margin-top:4px;text-decoration:none">View Materials &rarr;</a>
             </div>
-            <div class="glass glass-card sub-card stagger" data-year="1" data-sem="even" data-type="core" style="animation-delay:0.7s">
-                <span class="pill">COA</span>
-                <h3>Computer Organization & Architecture</h3>
-                <p>CPU, memory, instruction sets</p>
-                <a href="subject.html?sub=COA" class="btn btn-glass" style="width:100%;text-align:center;margin-top:8px;text-decoration:none">View Materials &rarr;</a>
+            <div class="glass bento-card sub-card stagger" data-year="1" data-sem="even" data-type="core" style="animation-delay:0.52s">
+                <div class="sub-card-top">
+                    <span class="sub-icon-box" data-sub-icon="COA" aria-hidden="true"></span>
+                    <span class="pill">COA</span>
+                </div>
+                <h3>Computer Organization &amp; Architecture</h3>
+                <p>CPU, pipelining, memory hierarchy, I/O organization, and instruction sets</p>
+                <div class="sub-meta-row">1st Year &middot; Even Sem</div>
+                <a href="subject.html?sub=COA" class="btn btn-glass" style="width:100%;text-align:center;margin-top:4px;text-decoration:none">View Materials &rarr;</a>
             </div>
         </div>
     </main>
 
-    <footer class="glass footer stagger" style="animation-delay:0.8s">
+    <footer class="glass footer stagger" style="animation-delay:0.6s">
         <div style="font-weight:600;font-size:18px">KL Material</div>
-        <p style="color:var(--text-secondary);margin-top:8px">always free, always accessible</p>
+        <p style="color:var(--text-secondary);margin-top:8px">Always free, always accessible</p>
         <div class="footer-links">
             <a href="materials.html">Materials</a><a href="roadmap.html">Roadmap</a><a href="cgpa.html">CGPA Calc</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a>
         </div>
-        <div style="color:var(--text-muted);font-size:13px">&copy; 2026 Praveen Reddy &middot; Made with ❤️ for KL University students</div>
+        <div style="color:var(--text-muted);font-size:13px">&copy; 2026 Praveen Reddy &middot; Built for KL University students</div>
     </footer>
 
-    <button class="glass scroll-top" id="sTop" onclick="window.scrollTo(0,0)">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    <button class="glass scroll-top" id="sTop" aria-label="Scroll to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
     </button>
 </div>
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
+    if (window.KLIcons) {
+        document.querySelectorAll('[data-sub-icon]').forEach(el => {
+            el.innerHTML = window.KLIcons.subject(el.getAttribute('data-sub-icon'), 19);
+        });
+        const pinTitleIcon = document.getElementById('pinnedTitleIcon');
+        if (pinTitleIcon) pinTitleIcon.innerHTML = window.KLIcons.ui('bookmark-filled', 18);
+    }
+
+    function renderPinnedStrip() {
+        const strip = document.getElementById('pinnedStrip');
+        const grid = document.getElementById('pinnedGrid');
+        if (!strip || !grid || !window.KLStore) return;
+        const bookmarks = window.KLStore.getBookmarks();
+        grid.innerHTML = '';
+        if (bookmarks.length === 0) {
+            strip.hidden = true;
+            return;
+        }
+        strip.hidden = false;
+        bookmarks.forEach(item => {
+            const chip = document.createElement('div');
+            chip.className = 'resume-chip pinned-chip-row';
+
+            const iconWrap = document.createElement('span');
+            iconWrap.className = 'resume-chip-icon';
+            iconWrap.setAttribute('aria-hidden', 'true');
+            if (window.KLIcons) iconWrap.innerHTML = window.KLIcons.ui('bookmark-filled', 16);
+
+            const link = document.createElement('a');
+            link.className = 'resume-chip-text';
+            link.href = 'subject.html?sub=' + encodeURIComponent(item.folder) + '&preview=' + encodeURIComponent(item.name);
+            const title = document.createElement('div');
+            title.className = 'resume-chip-title';
+            title.textContent = item.name.replace(/_/g, ' ');
+            const sub = document.createElement('div');
+            sub.className = 'resume-chip-sub';
+            sub.textContent = item.folder + ' · Pinned material';
+            link.appendChild(title);
+            link.appendChild(sub);
+
+            const unpin = document.createElement('button');
+            unpin.type = 'button';
+            unpin.className = 'pinned-unpin';
+            unpin.setAttribute('aria-label', 'Unpin ' + item.name);
+            unpin.innerHTML = window.KLIcons ? window.KLIcons.ui('close', 15) : '×';
+            unpin.addEventListener('click', () => {
+                window.KLStore.toggleBookmark(item.folder, item.name);
+                renderPinnedStrip();
+            });
+
+            chip.appendChild(iconWrap);
+            chip.appendChild(link);
+            chip.appendChild(unpin);
+            grid.appendChild(chip);
+        });
+    }
+    renderPinnedStrip();
+
     const searchSub = document.getElementById("searchSubject");
     const yearF = document.getElementById("yearFilter");
     const semF = document.getElementById("semFilter");
     const typeF = document.getElementById("typeFilter");
     const resetBtn = document.getElementById("resetFilters");
-    
     const cards = document.querySelectorAll(".sub-card");
 
     function formatTextForSearch(element) {
         return (element.textContent || "").toLowerCase().replace(/\s+/g, ' ').trim();
     }
 
-    // pre-compile search text
     cards.forEach(card => {
         card.dataset.fulltext = formatTextForSearch(card);
     });
@@ -176,7 +300,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const year = yearF.value;
         const sem = semF.value;
         const type = typeF.value;
-
         let visibleCount = 0;
 
         cards.forEach(card => {
@@ -198,17 +321,15 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
 
-        // Toggle No Results
         let noResBox = document.getElementById("no-results-box");
         if (visibleCount === 0) {
             if (!noResBox) {
                 noResBox = document.createElement("div");
                 noResBox.id = "no-results-box";
-                noResBox.className = "glass glass-card";
+                noResBox.className = "glass bento-card";
                 noResBox.style.padding = "40px";
                 noResBox.style.gridColumn = "1 / -1";
                 noResBox.style.textAlign = "center";
-                noResBox.style.animation = "fadeUp 0.5s var(--ease-out) forwards";
                 noResBox.innerHTML = "<h3 style='margin-bottom: 8px;'>No Subjects Found</h3><p style='color: var(--text-secondary);'>Try adjusting your filters or search query.</p>";
                 document.querySelector(".cards-grid").appendChild(noResBox);
             }
@@ -223,7 +344,7 @@ document.addEventListener("DOMContentLoaded", () => {
         yearF.addEventListener("change", filterCards);
         semF.addEventListener("change", filterCards);
         typeF.addEventListener("change", filterCards);
-        
+
         resetBtn.addEventListener("click", () => {
             searchSub.value = "";
             yearF.value = "all";
@@ -232,7 +353,6 @@ document.addEventListener("DOMContentLoaded", () => {
             filterCards();
         });
 
-        // Read URL params: ?search= and ?sub= from homepage hero search / quick pills
         const urlParams = new URLSearchParams(window.location.search);
         const searchParam = urlParams.get('search');
         const subParam = urlParams.get('sub');
@@ -241,10 +361,8 @@ document.addEventListener("DOMContentLoaded", () => {
             searchSub.value = searchParam;
             filterCards();
         } else if (subParam) {
-            // Highlight the card matching the sub code
             searchSub.value = subParam;
             filterCards();
-            // Scroll to first visible card
             setTimeout(() => {
                 const firstVisible = document.querySelector('.sub-card[style=""], .sub-card:not([style*="none"])');
                 if (firstVisible) firstVisible.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -254,6 +372,9 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 
+<script defer src="icons.js"></script>
+<script defer src="study-store.js"></script>
+<script defer src="command-palette.js"></script>
 <script defer src="ui.js"></script>
 <script defer fetchpriority="low" src="advanced-features.js"></script>
 <script defer fetchpriority="low" src="chatbot.js"></script>
