@@ -1,6 +1,6 @@
 // Service Worker for PWA — KL Material
 // Core shell precached on install; static assets use Stale-While-Revalidate; HTML uses Network-First
-const CACHE_NAME = 'klmaterial-v28';
+const CACHE_NAME = 'klmaterial-v29';
 
 const urlsToCache = [
   '/',
@@ -11,6 +11,9 @@ const urlsToCache = [
   '/shared.css',
   '/kl-liquid-glass.css',
   '/glass-components.css',
+  '/icons.js',
+  '/study-store.js',
+  '/command-palette.js',
   '/ui.js',
   '/github-materials.js',
   '/nav-dropdown.js',
@@ -30,7 +33,6 @@ const BYPASS_HOSTS = [
   'fonts.googleapis.com',
   'fonts.gstatic.com',
   'cdn.jsdelivr.net',
-  'cdnjs.cloudflare.com',
 ];
 
 // Install Service Worker
