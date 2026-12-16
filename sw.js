@@ -1,6 +1,6 @@
 // Service Worker for PWA — KL Material
 // Updated for Netlify deployment (root path, no /klmaterial/ prefix)
-const CACHE_NAME = 'klmaterial-v26';
+const CACHE_NAME = 'klmaterial-v27';
 
 const urlsToCache = [
   '/',
@@ -29,10 +29,6 @@ const urlsToCache = [
   '/chatbot.js',
   '/github-materials.js',
   '/supabase-db.js',
-  '/exam-countdown.js',
-  '/quick-notes.js',
-  '/todo-widget.js',
-  '/streak-widget.js',
   '/shortcuts.js',
   '/nav-dropdown.js',
   '/theme-toggle.js',
