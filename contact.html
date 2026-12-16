@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact Praveen Reddy — creator of KL Material. Share your feedback, suggestions, or contribution ideas for the KL University CSE study hub.">
+    <title>Contact | KL Material</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Contact Page Specific Styles */
+        .contact-form-card {
+            max-width: 560px;
+            margin: 0 auto 40px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .form-group label {
+            margin-left: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+        textarea.glass-input {
+            resize: vertical;
+            min-height: 120px;
+            font-family: inherit;
+        }
+        .info-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .info-card {
+            padding: 32px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+        .info-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+    </style>
+
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="kl-liquid-glass.css">
+    <link rel="stylesheet" href="glass-components.css">
+</head>
+
+<body>
+    <div class="bg-layer">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="blob blob-4"></div>
+    </div>
+    <div class="main-wrapper">
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="index.html" class="nav-brand">KL Material</a>
+                <div class="nav-links" id="nLinks">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="materials.html" class="nav-link">Materials</a>
+                    <a href="roadmap.html" class="nav-link">Roadmap</a>
+                    <a href="cgpa.html" class="nav-link">CGPA Calc</a>
+                    <a href="attendance.html" class="nav-link">Attendance</a>
+                    <a href="timetable.html" class="nav-link">Timetable</a>
+                <a href="flashcards.html" class="nav-link">Flashcards</a>
+                <a href="marks.html" class="nav-link">Marks</a>
+                <a href="formulas.html" class="nav-link">Formulas</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="contact.html" class="nav-link active">Contact</a>
+                </div>
+                <button class="mobile-btn" id="mobBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nLinks">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </nav>
+        <header class="page-header stagger" style="animation-delay:0.1s">
+            <h1 class="page-title">Get in Touch</h1>
+            <p class="page-subtitle">Have suggestions, feedback or want to contribute?</p>
+        </header>
+
+        <main class="container">
+
+            <form class="glass glass-card contact-form-card stagger" style="animation-delay:0.2s"
+                onsubmit="handleForm(event)">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" class="glass-input" placeholder="Your name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" class="glass-input" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Subject</label>
+                    <input type="text" class="glass-input" placeholder="What's this about?" required>
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea class="glass-input" rows="5" placeholder="Your message..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%; margin-top:8px">Send Message
+                    &rarr;</button>
+            </form>
+
+            <div class="info-cards-grid">
+                <div class="glass glass-card info-card stagger" style="animation-delay:0.3s">
+                    <div class="info-icon">📧</div>
+                    <h3 style="font-size:1.2rem">Email</h3>
+                    <p style="color:var(--text-secondary)">praveenreddy@example.com</p>
+                </div>
+                <div class="glass glass-card info-card stagger" style="animation-delay:0.4s">
+                    <div class="info-icon">🎓</div>
+                    <h3 style="font-size:1.2rem">University</h3>
+                    <p style="color:var(--text-secondary)">KL University, Vijayawada</p>
+                </div>
+                <div class="glass glass-card info-card stagger" style="animation-delay:0.5s">
+                    <div class="info-icon">💻</div>
+                    <h3 style="font-size:1.2rem">GitHub</h3>
+                    <p style="color:var(--text-secondary)">github.com/2500031148/klmaterial</p>
+                </div>
+            </div>
+
+        </main>
+
+        <footer class="glass footer stagger" style="animation-delay:0.6s">
+            <div style="font-weight:600;font-size:18px">KL Material</div>
+            <p style="color:var(--text-secondary);margin-top:8px">always free, always accessible</p>
+            <div class="footer-links">
+                <a href="materials.html">Materials</a><a href="roadmap.html">Roadmap</a><a href="cgpa.html">CGPA Calc</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a>
+            </div>
+            <div style="color:var(--text-muted);font-size:13px">&copy; 2026 Praveen Reddy &middot; Made with ❤️ for KL University students</div>
+        </footer>
+
+        <button class="glass scroll-top" id="sTop" onclick="window.scrollTo(0,0)">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
+        </button>
+
+        <!-- Toast -->
+        <div class="glass toast-msg" id="toast">
+            Message sent! I'll get back to you soon. 🎉
+        </div>
+    </div>
+
+<script>
+    function handleForm(e) {
+        e.preventDefault();
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        e.target.reset();
+        setTimeout(() => toast.classList.remove('show'), 4000);
+    }
+</script>
+
+    <script src="ui.js"></script>
+    <script src="advanced-features.js"></script>
+    <script src="chatbot.js"></script>
+    <script src="quick-notes.js"></script>
+    <script src="exam-countdown.js"></script>
+<script src="todo-widget.js"></script>
+<script src="shortcuts.js"></script>
+<script src="nav-dropdown.js"></script>
+<script src="streak-widget.js"></script>
+<script src="theme-toggle.js"></script>
+</body>
+
+</html>

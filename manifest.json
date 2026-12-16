@@ -1,0 +1,34 @@
+{
+  "name": "KL Material - Study Hub",
+  "short_name": "KL Material",
+  "description": "Your complete study hub for CSE materials, roadmaps, and resources",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0a0e27",
+  "theme_color": "#00d4ff",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "categories": ["education", "productivity"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Materials",
+      "url": "/materials.html",
+      "description": "Browse study materials"
+    },
+    {
+      "name": "Roadmap",
+      "url": "/roadmap.html",
+      "description": "View career roadmap"
+    }
+  ]
+}
