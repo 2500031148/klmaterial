@@ -7,7 +7,9 @@
   'use strict';
 
   const SHORTCUTS = [
-    { keys: ['?'],                  desc: 'Show / hide this help overlay',   group: 'General' },
+    { keys: ['⌘K / Ctrl+K'],        desc: 'Open Command Palette',             group: 'General' },
+    { keys: ['/'],                  desc: 'Quick Command Search',             group: 'General' },
+    { keys: ['?'],                  desc: 'Show / hide this help overlay',    group: 'General' },
     { keys: ['Esc'],                desc: 'Close overlay / dismiss toast',    group: 'General' },
     { keys: ['G', 'then H'],        desc: 'Go to Home',                       group: 'Navigation' },
     { keys: ['G', 'then M'],        desc: 'Go to Materials',                  group: 'Navigation' },
@@ -16,7 +18,6 @@
     { keys: ['G', 'then A'],        desc: 'Go to Attendance Tracker',         group: 'Navigation' },
     { keys: ['G', 'then T'],        desc: 'Go to Timetable Builder',          group: 'Navigation' },
     { keys: ['G', 'then F'],        desc: 'Go to Flashcards',                 group: 'Navigation' },
-    { keys: ['/'],                  desc: 'Focus search bar (if available)',   group: 'General' },
     { keys: ['↑'],                  desc: 'Scroll to top',                    group: 'General' },
   ];
 
@@ -125,7 +126,7 @@
 
   document.addEventListener('keydown', e => {
     const tag = e.target.tagName;
-    const inInput = ['INPUT','TEXTAREA','SELECT'].includes(tag);
+    const inInput = ['INPUT','TEXTAREA','SELECT'].includes(tag) || Boolean(e.target.isContentEditable);
 
     // ? key — always work unless in input
     if (e.key === '?' && !inInput) {
@@ -137,16 +138,6 @@
     if (e.key === 'Escape') { hide(); return; }
 
     if (inInput) return;
-
-    // / — focus search
-    if (e.key === '/') {
-      e.preventDefault();
-      const searchEl = document.getElementById('heroSearch') ||
-                       document.getElementById('searchSubject') ||
-                       document.getElementById('search-bar');
-      if (searchEl) { searchEl.focus(); searchEl.select(); }
-      return;
-    }
 
     // ↑ — scroll to top
     if (e.key === 'ArrowUp' && e.altKey) {
@@ -172,22 +163,5 @@
     }
   });
 
-  // ── Hint badge injected once ─────────────────────────────
-  const hint = document.createElement('div');
-  hint.style.cssText = `
-    position:fixed; bottom:18px; left:18px; z-index:9980;
-    background:rgba(10,14,39,0.92); border:1px solid rgba(255,255,255,0.1);
-    border-radius:10px; padding:6px 12px; font-family:'Outfit',sans-serif;
-    font-size:0.72rem; color:rgba(255,255,255,0.35); cursor:pointer;
-    backdrop-filter:blur(10px); transition:opacity 0.3s;
-    display:flex; align-items:center; gap:6px;
-  `;
-  hint.innerHTML = `<span style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);padding:1px 8px;border-radius:4px;font-weight:600;color:rgba(255,255,255,0.5)">?</span> Keyboard Shortcuts`;
-  hint.addEventListener('click', () => visible ? hide() : show());
-  document.body.appendChild(hint);
-
-  // fade hint after 6s
-  setTimeout(() => { hint.style.opacity = '0.4'; }, 6000);
-  hint.addEventListener('mouseenter', () => { hint.style.opacity = '1'; });
-  hint.addEventListener('mouseleave', () => { hint.style.opacity = '0.4'; });
+  window.KLShortcuts = { open: show, close: hide };
 })();
