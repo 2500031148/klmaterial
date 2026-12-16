@@ -79,9 +79,10 @@ class ParticleSystem {
     this._paused = false;
     // Reduce particle count on mobile/low-end devices
     const isLowEnd = window.innerWidth < 600 || (navigator.deviceMemory && navigator.deviceMemory < 4);
-    this.particleCount = isLowEnd ? 15 : 50;
+    this.particleCount = isLowEnd ? 15 : 40;
     this.connectionDistance = 120;
-    this.mouse = { x: null, y: null, radius: 150 };
+    this.connectionDistanceSq = 120 * 120;
+    this.mouse = { x: null, y: null, radius: 150, radiusSq: 150 * 150 };
     this.init();
   }
 
@@ -137,13 +138,14 @@ class ParticleSystem {
       if (particle.x < 0 || particle.x > this.canvas.width) particle.vx *= -1;
       if (particle.y < 0 || particle.y > this.canvas.height) particle.vy *= -1;
 
-      // Mouse interaction
+      // Mouse interaction (avoid sqrt unless within radius)
       if (this.mouse.x !== null && this.mouse.y !== null) {
         const dx = this.mouse.x - particle.x;
         const dy = this.mouse.y - particle.y;
-        const distance = Math.sqrt(dx * dx + dy * dy);
+        const distSq = dx * dx + dy * dy;
 
-        if (distance < this.mouse.radius) {
+        if (distSq > 0 && distSq < this.mouse.radiusSq) {
+          const distance = Math.sqrt(distSq);
           const force = (this.mouse.radius - distance) / this.mouse.radius;
           particle.x -= (dx / distance) * force * 3;
           particle.y -= (dy / distance) * force * 3;
@@ -183,9 +185,10 @@ class ParticleSystem {
 
             const dx = particle.x - neighbor.particle.x;
             const dy = particle.y - neighbor.particle.y;
-            const distance = Math.sqrt(dx * dx + dy * dy);
+            const distSq = dx * dx + dy * dy;
 
-            if (distance < this.connectionDistance) {
+            if (distSq < this.connectionDistanceSq) {
+              const distance = Math.sqrt(distSq);
               this.ctx.strokeStyle = `rgba(0, 212, 255, ${0.2 * (1 - distance / this.connectionDistance)})`;
               this.ctx.lineWidth = 1;
               this.ctx.beginPath();
@@ -202,12 +205,12 @@ class ParticleSystem {
   }
 
   attachEventListeners() {
-    window.addEventListener('resize', () => this.resize());
+    window.addEventListener('resize', () => this.resize(), { passive: true });
 
     window.addEventListener('mousemove', (e) => {
       this.mouse.x = e.clientX;
       this.mouse.y = e.clientY;
-    });
+    }, { passive: true });
 
     window.addEventListener('mouseleave', () => {
       this.mouse.x = null;
@@ -248,12 +251,13 @@ class ScrollReveal {
   }
 
   observe() {
-    // Add reveal-on-scroll class to elements (excluding <section> to avoid hiding entire page sections)
-    const selectors = ['.card', '.about-section', '.contact-card-modern', '.stat-card', '.feature-item', '.year-card', '.resource-card', '.repeat-card', '.stat-item', '.category-btn', '.glass-card', '.stagger-item', '.profile-card', '.text-card', '.feature-card'];
+    // Skip elements already animated via .stagger / .stagger-item to avoid double opacity hiding
+    const selectors = ['.card', '.about-section', '.contact-card-modern', '.stat-card', '.feature-item', '.year-card', '.resource-card', '.repeat-card', '.stat-item', '.category-btn', '.glass-card', '.profile-card', '.text-card', '.feature-card'];
 
     selectors.forEach(selector => {
       const elements = document.querySelectorAll(selector);
       elements.forEach(el => {
+        if (el.classList.contains('stagger') || el.classList.contains('stagger-item')) return;
         if (!el.classList.contains('revealed')) {
           el.classList.add('reveal-on-scroll');
           this.observer.observe(el);
@@ -297,7 +301,7 @@ class ScrollProgress {
         this._ticking = true;
         requestAnimationFrame(() => this.updateProgress());
       }
-    });
+    }, { passive: true });
   }
 }
 
@@ -306,12 +310,15 @@ class CustomCursor {
   constructor() {
     this.cursor = null;
     this.cursorDot = null;
+    this._x = -100;
+    this._y = -100;
+    this._rafPending = false;
     this.init();
   }
 
   init() {
-    // Only on desktop
-    if (window.innerWidth < 768) return;
+    // Only on fine-pointer desktop devices
+    if (window.innerWidth < 768 || !window.matchMedia('(pointer: fine)').matches) return;
 
     this.createCursor();
     this.attachEventListeners();
@@ -333,28 +340,36 @@ class CustomCursor {
   }
 
   attachEventListeners() {
-    document.addEventListener('mousemove', (e) => {
-      this.cursor.style.left = e.clientX + 'px';
-      this.cursor.style.top = e.clientY + 'px';
+    const hoverTargetSelector = 'a, button, .card, input, textarea, .material-card, .gchat-qr-btn, .selector-pill, .btn-primary, .btn-glass, .nav-link, .glass-card, .glass-input';
 
-      this.cursorDot.style.left = e.clientX + 'px';
-      this.cursorDot.style.top = e.clientY + 'px';
-    });
+    document.addEventListener('mousemove', (e) => {
+      this._x = e.clientX;
+      this._y = e.clientY;
+      if (!this._rafPending) {
+        this._rafPending = true;
+        requestAnimationFrame(() => {
+          const pos = `translate3d(${this._x}px, ${this._y}px, 0) translate(-50%, -50%)`;
+          this.cursor.style.transform = pos;
+          this.cursorDot.style.transform = pos;
+          this._rafPending = false;
+        });
+      }
+    }, { passive: true });
 
     // Use event delegation for hover — works on dynamically added elements (chatbot, material cards)
     document.addEventListener('mouseover', (e) => {
-      if (e.target.closest('a, button, .card, input, textarea, .material-card, .gchat-qr-btn, .selector-pill, .btn-primary, .btn-glass, .nav-link, .glass-card, .glass-input')) {
+      if (e.target.closest(hoverTargetSelector)) {
         this.cursor.classList.add('cursor-hover');
         this.cursorDot.classList.add('cursor-hover');
       }
-    });
+    }, { passive: true });
 
     document.addEventListener('mouseout', (e) => {
-      if (e.target.closest('a, button, .card, input, textarea, .material-card, .gchat-qr-btn, .selector-pill, .btn-primary, .btn-glass, .nav-link, .glass-card, .glass-input')) {
+      if (e.target.closest(hoverTargetSelector)) {
         this.cursor.classList.remove('cursor-hover');
         this.cursorDot.classList.remove('cursor-hover');
       }
-    });
+    }, { passive: true });
   }
 }
 
@@ -472,22 +487,27 @@ class PWAInstallPrompt {
 
 // Initialize all features when DOM is loaded
 document.addEventListener('DOMContentLoaded', () => {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(pointer: fine)').matches;
+
   // Theme Manager
   new ThemeManager();
 
-  // Particle System (desktop only — saves CPU/battery on mobile)
-  if (window.innerWidth >= 768) {
+  // Particle System (desktop fine-pointer only, unless reduced motion)
+  if (window.innerWidth >= 768 && finePointer && !reducedMotion) {
     new ParticleSystem();
   }
 
-  // Scroll Reveal
-  new ScrollReveal();
+  // Scroll Reveal (unless reduced motion)
+  if (!reducedMotion) {
+    new ScrollReveal();
+  }
 
   // Scroll Progress
   new ScrollProgress();
 
-  // Custom Cursor (desktop only)
-  if (window.innerWidth >= 768) {
+  // Custom Cursor (desktop fine-pointer only, unless reduced motion)
+  if (window.innerWidth >= 768 && finePointer && !reducedMotion) {
     new CustomCursor();
   }
 
@@ -509,9 +529,11 @@ document.addEventListener('DOMContentLoaded', () => {
 // Smooth scroll for anchor links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   anchor.addEventListener('click', function (e) {
-    e.preventDefault();
-    const target = document.querySelector(this.getAttribute('href'));
+    const href = this.getAttribute('href');
+    if (!href || href === '#') return;
+    const target = document.querySelector(href);
     if (target) {
+      e.preventDefault();
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   });

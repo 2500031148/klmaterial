@@ -508,6 +508,7 @@ function filterMaterials(query) {
 function displayMaterials(grouped) {
   if (!materialsList) return;
   materialsList.innerHTML = "";
+  const frag = document.createDocumentFragment();
 
   for (const subject in grouped) {
     const subjectCard = document.createElement("div");
@@ -596,8 +597,9 @@ function displayMaterials(grouped) {
     body.appendChild(grid);
     subjectCard.appendChild(header);
     subjectCard.appendChild(body);
-    materialsList.appendChild(subjectCard);
+    frag.appendChild(subjectCard);
   }
+  materialsList.appendChild(frag);
 }
 
 function escapeHtml(value) {

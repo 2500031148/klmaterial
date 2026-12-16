@@ -34,8 +34,11 @@ button, input, select, textarea { font-family: inherit; }
 .blobs-container { z-index: -1; }
 .blob {
     position: absolute; border-radius: 50%; filter: blur(100px);
-    will-change: transform;
-    animation: blob-float 20s infinite alternate cubic-bezier(0.45, .05, .55, .95);
+    animation: blob-float 24s infinite alternate cubic-bezier(0.45, .05, .55, .95);
+}
+@media (max-width: 768px) {
+    .blob { filter: blur(65px); }
+    .blob-3, .blob-4 { display: none; }
 }
 .blob-1 { background: #2060ff; top: -200px; left: -200px; width: 800px; height: 800px; opacity: .7; animation-duration: 26s; }
 .blob-2 { background: #8020ff; top: 20%; right: -150px; width: 700px; height: 700px; opacity: .7; animation-duration: 18s; animation-delay: -5s; }
@@ -71,7 +74,7 @@ button, input, select, textarea { font-family: inherit; }
 .glass > *, .glass-element > * { position: relative; z-index: 2; }
 
 /* ── Glass Card Hover ── */
-.glass-card { border-radius: 24px; transition: all .35s var(--ease-spring); will-change: transform; }
+.glass-card { border-radius: 24px; transition: transform .35s var(--ease-spring), box-shadow .35s var(--ease-spring); }
 .glass-card:hover { transform: translateY(-5px) scale(1.02); box-shadow: 0 12px 40px rgba(0,0,0,.3), 0 1px 0 rgba(255,255,255,.45) inset, 0 -1px 0 rgba(0,0,0,.08) inset; }
 
 /* ── Navbar ── */
@@ -98,7 +101,7 @@ button, input, select, textarea { font-family: inherit; }
 .mobile-btn .bar, .mobile-toggle .bar { display: block; width: 22px; height: 2px; background: currentColor; border-radius: 2px; transition: all .3s ease; margin: 4px 0; }
 
 /* ── Buttons ── */
-.btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 24px; border-radius: 999px; font-size: 15px; font-weight: 600; cursor: pointer; transition: all .3s var(--ease-spring); will-change: transform; border: none; outline: none; gap: 8px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 24px; border-radius: 999px; font-size: 15px; font-weight: 600; cursor: pointer; transition: transform .3s var(--ease-spring), box-shadow .3s ease; border: none; outline: none; gap: 8px; }
 .btn:hover { transform: scale(1.04) translateY(-1px); }
 .btn:active { transform: scale(.97); }
 .btn-primary { background: rgba(255,255,255,.95); color: #111; box-shadow: 0 4px 16px rgba(0,0,0,.2); }
@@ -116,10 +119,20 @@ select.glass-input option { background-color: #0a0a1a; color: #f8fafc; }
 .page-subtitle { font-size: 1.1rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto; }
 
 /* ── Stagger Animations ── */
-.stagger { opacity: 0; transform: translateY(20px); will-change: transform, opacity; animation: fadeUp .8s var(--ease-out) forwards; }
-.stagger-item { opacity: 0; transform: translateY(20px); will-change: transform, opacity; }
+.stagger { opacity: 0; transform: translateY(20px); animation: fadeUp .8s var(--ease-out) forwards; }
+.stagger-item { opacity: 0; transform: translateY(20px); }
 .stagger-item.animate-in { animation: fadeUp .8s var(--ease-out) forwards; }
 @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+/* ── Offscreen Rendering Optimization ── */
+.material-card, .formula-card, .timeline-card, .sub-card {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 260px;
+}
+.footer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 220px;
+}
 
 /* ── Container ── */
 .container { max-width: 1200px; margin: 0 auto; padding: 0 24px 80px; }

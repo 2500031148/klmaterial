@@ -1,44 +1,25 @@
 // Service Worker for PWA — KL Material
-// Updated for Netlify deployment (root path, no /klmaterial/ prefix)
-const CACHE_NAME = 'klmaterial-v27';
+// Core shell precached on install; static assets use Stale-While-Revalidate; HTML uses Network-First
+const CACHE_NAME = 'klmaterial-v28';
 
 const urlsToCache = [
   '/',
   '/index.html',
   '/materials.html',
-  '/roadmap.html',
-  '/about.html',
-  '/contact.html',
-  '/cgpa.html',
-  '/attendance.html',
-  '/timetable.html',
-  '/flashcards.html',
-  '/marks.html',
-  '/formulas.html',
   '/subject.html',
-  '/privacy.html',
   '/offline.html',
-  '/404.html',
-  '/style.css',
   '/shared.css',
   '/kl-liquid-glass.css',
   '/glass-components.css',
   '/ui.js',
-  '/advanced-features.js',
-  '/animations.js',
-  '/chatbot.js',
   '/github-materials.js',
-  '/supabase-db.js',
-  '/shortcuts.js',
   '/nav-dropdown.js',
   '/theme-toggle.js',
-  '/study-timer.js',
-  '/assets/profile.jpg',
   '/icon.svg',
   '/manifest.json',
 ];
 
-// Hosts that should never be cached (live API calls)
+// Hosts that should never be cached (live API calls & analytics)
 const BYPASS_HOSTS = [
   'api.github.com',
   'media.githubusercontent.com',
@@ -46,22 +27,18 @@ const BYPASS_HOSTS = [
   'data.jsdelivr.com',
   'supabase.co',
   'supabase.com',
-  'googletagmanager.com',
-  'google-analytics.com',
   'fonts.googleapis.com',
   'fonts.gstatic.com',
-  'kit.fontawesome.com',
   'cdn.jsdelivr.net',
+  'cdnjs.cloudflare.com',
 ];
 
 // Install Service Worker
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      console.log('[SW] Pre-caching app shell');
-      // addAll fails silently per-item so we don't block on missing files
       return cache.addAll(urlsToCache).catch((err) => {
-        console.warn('[SW] Some files failed to cache during install:', err);
+        console.warn('[SW] Some core files failed to cache during install:', err);
       });
     })
   );
@@ -75,7 +52,6 @@ self.addEventListener('activate', (event) => {
       return Promise.all(
         cacheNames.map((cacheName) => {
           if (cacheName !== CACHE_NAME) {
-            console.log('[SW] Deleting old cache:', cacheName);
             return caches.delete(cacheName);
           }
         })
@@ -85,21 +61,41 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Fetch — Network First with Cache Fallback
+function isStaticAsset(request, url) {
+  return ['style', 'script', 'image', 'font', 'manifest'].includes(request.destination)
+    || /\.(?:css|js|svg|png|jpg|jpeg|webp|woff2?|json)$/i.test(url.pathname);
+}
+
+// Fetch — Stale-While-Revalidate for static assets, Network-First for HTML navigations
 self.addEventListener('fetch', (event) => {
-  // Only handle GET requests
   if (event.request.method !== 'GET') return;
 
   const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin || BYPASS_HOSTS.some((host) => url.hostname.includes(host))) {
+    return;
+  }
 
-  // Bypass cache for external APIs and CDNs
-  const isBypass = BYPASS_HOSTS.some((host) => url.hostname.includes(host));
-  if (isBypass) return;
+  if (isStaticAsset(event.request, url)) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then((cache) => {
+        return cache.match(event.request).then((cached) => {
+          const networkFetch = fetch(event.request).then((response) => {
+            if (response && response.status === 200 && response.type !== 'opaque') {
+              cache.put(event.request, response.clone());
+            }
+            return response;
+          }).catch(() => cached);
+
+          return cached || networkFetch;
+        });
+      })
+    );
+    return;
+  }
 
   event.respondWith(
     fetch(event.request)
       .then((response) => {
-        // Only cache valid responses
         if (response && response.status === 200 && response.type !== 'opaque') {
           const responseToCache = response.clone();
           caches.open(CACHE_NAME).then((cache) => {
@@ -111,7 +107,6 @@ self.addEventListener('fetch', (event) => {
       .catch(() => {
         return caches.match(event.request).then((response) => {
           if (response) return response;
-          // Return offline page for navigation requests
           if (event.request.mode === 'navigate') {
             return caches.match('/offline.html');
           }

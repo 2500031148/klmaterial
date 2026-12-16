@@ -6,8 +6,11 @@
 <meta name="description" content="View and download CSE study materials, notes, and PDFs for your subject at KL University — free access for all students.">
 <title>Subject Materials — KL Material</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem("klm-theme-v1")||localStorage.getItem("theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t;}}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.github.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Subject/Materials Viewer Specific Styles */
@@ -142,9 +145,9 @@
 </div>
 
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-db.js"></script>
-<script src="github-materials.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="supabase-db.js"></script>
+<script defer fetchpriority="high" src="github-materials.js"></script>
 <script>
   document.addEventListener("DOMContentLoaded", () => {
     const urlParams = new URLSearchParams(window.location.search);
@@ -166,12 +169,12 @@
     }
   });
 </script>
-<script src="ui.js"></script>
+<script defer src="ui.js"></script>
 
-<script src="advanced-features.js"></script>
-<script src="chatbot.js"></script>
-<script src="shortcuts.js"></script>
-<script src="nav-dropdown.js"></script>
-<script src="theme-toggle.js"></script>
+<script defer fetchpriority="low" src="advanced-features.js"></script>
+<script defer fetchpriority="low" src="chatbot.js"></script>
+<script defer fetchpriority="low" src="shortcuts.js"></script>
+<script defer src="nav-dropdown.js"></script>
+<script defer src="theme-toggle.js"></script>
 </body>
 </html>
