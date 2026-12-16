@@ -11,50 +11,54 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.github.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Subject/Materials Viewer Specific Styles */
-.stats-pills { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
-.pill { padding: 6px 16px; border-radius: 999px; font-size: 14px; font-weight: 500; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); }
-.filter-bar { padding: 24px; display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 40px; border-radius: 24px; }
+.stats-pills { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+.pill { padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; background: var(--glass-bg); border: 1px solid var(--glass-border); }
+.filter-bar { padding: 20px; display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 28px; border-radius: 18px; }
 </style>
     
 <style>
 /* GitHub Materials Glass Overrides */
-.selector-pills { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 15px; }
+.selector-pills { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 12px; }
 .selector-pill {
-  padding: 10px 20px; border-radius: 999px; background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-border); color: var(--text-primary); font-size: 0.95rem; font-weight: 500; cursor: pointer; transition: all 0.3s var(--ease-spring); display: flex; align-items: center; gap: 8px;
+  padding: 9px 18px; border-radius: 999px; background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-border); color: var(--text-primary); font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: all 0.25s var(--ease-out); display: flex; align-items: center; gap: 8px;
 }
-.selector-pill:hover { background: rgba(255, 255, 255, 0.15); transform: translateY(-2px); border-color: rgba(255, 255, 255, 0.4); }
-.selector-pill.active { background: rgba(255, 255, 255, 0.25); border-color: rgba(255, 255, 255, 0.6); box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1); }
+.selector-pill:hover { background: rgba(255, 255, 255, 0.12); transform: translateY(-2px); border-color: var(--glass-border-focus); }
+.selector-pill.active { background: rgba(56, 189, 248, 0.18); border-color: var(--glass-border-focus); }
 
-.subject-card { margin-top: 40px; background: transparent; width: 100%; }
-.subject-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid var(--glass-border); }
-.subject-title { font-size: 1.8rem; font-weight: 600; }
-.materials-cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+.subject-card { margin-top: 28px; background: transparent; width: 100%; }
+.subject-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--glass-border); gap: 12px; flex-wrap: wrap; }
+.subject-title-wrap { display: inline-flex; align-items: center; gap: 12px; }
+.subject-icon { width: 38px; height: 38px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.24); color: var(--accent-sky); flex-shrink: 0; }
+.subject-title { font-size: 1.45rem; font-weight: 600; letter-spacing: -0.015em; }
+.files-count { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.78rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.materials-cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
 
 .material-card {
-  background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-border); border-radius: 20px; overflow: hidden; transition: all 0.4s var(--ease-spring); display: flex; flex-direction: column; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-border); border-radius: 18px; overflow: hidden; transition: transform 0.25s var(--ease-out), border-color 0.2s ease, background 0.2s ease, box-shadow 0.25s ease; display: flex; flex-direction: column; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
 }
-.material-card:hover { transform: translateY(-5px) scale(1.02); border-color: var(--glass-border-focus); background: rgba(255, 255, 255, 0.12); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3), 0 1px 0 rgba(255, 255, 255, 0.45) inset; }
-.card-header { padding: 20px; display: flex; justify-content: space-between; align-items: center; background: rgba(255, 255, 255, 0.03); border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
-.file-icon { font-size: 2.2rem; }
-.file-type-badge { background: rgba(255, 255, 255, 0.15); padding: 4px 12px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; }
-.card-body { padding: 20px; flex-grow: 1; }
-.material-name { font-size: 1.1rem; margin-bottom: 10px; line-height: 1.4; color: var(--text-primary); }
-.material-meta { display: flex; gap: 15px; font-size: 0.85rem; color: var(--text-secondary); }
-.card-footer { padding: 15px 20px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
-.download-link { display: flex; align-items: center; gap: 8px; color: var(--text-primary); font-weight: 500; transition: color 0.2s; }
-.download-link:hover { color: white; }
-.star.filled { color: #f59e0b; }
-.star.half { color: #f59e0b; }
-.star { color: rgba(255, 255, 255, 0.2); }
-#filter-breadcrumb { margin-top: 15px; padding: 10px 20px; background: rgba(255,255,255,0.05); border-radius: 12px; display: flex; justify-content: space-between; align-items: center; }
-#breadcrumb-reset { background: rgba(255,255,255,0.1); border: none; padding: 5px 12px; border-radius: 8px; color: white; cursor: pointer; }
-.no-results { text-align: center; padding: 40px; font-size: 1.2rem; color: var(--text-secondary); }
-#clear-search { position: absolute; right: 15px; background: none; border: none; color: var(--text-muted); font-size: 1.5rem; cursor: pointer; display: none; }
+.material-card:hover { transform: translateY(-3px); border-color: var(--glass-border-focus); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.3); }
+.card-header { padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; background: rgba(255, 255, 255, 0.025); border-bottom: 1px solid var(--glass-border); gap: 10px; }
+.card-header-right { display: inline-flex; align-items: center; gap: 8px; }
+.file-icon { display: inline-flex; align-items: center; justify-content: center; }
+.file-type-badge { font-family: 'JetBrains Mono', ui-monospace, monospace; background: rgba(255, 255, 255, 0.08); border: 1px solid var(--glass-border); padding: 4px 10px; border-radius: 99px; font-size: 0.72rem; font-weight: 600; color: var(--text-secondary); }
+.card-body { padding: 18px; flex-grow: 1; }
+.material-name { font-size: 1.02rem; font-weight: 600; margin-bottom: 10px; line-height: 1.4; color: var(--text-primary); word-break: break-word; }
+.material-meta { display: flex; align-items: center; gap: 14px; font-size: 0.82rem; color: var(--text-secondary); flex-wrap: wrap; }
+.meta-downloads, .meta-rating { display: inline-flex; align-items: center; gap: 5px; font-variant-numeric: tabular-nums; }
+.stars-row { display: inline-flex; align-items: center; gap: 2px; cursor: pointer; }
+.card-footer { padding: 14px 18px; border-top: 1px solid var(--glass-border); }
+.preview-btn, .download-link { flex: 1; min-width: 112px; justify-content: center; display: inline-flex; align-items: center; gap: 6px; padding: 9px 12px; font-size: 0.84rem; font-weight: 600; border-radius: 10px; text-decoration: none; cursor: pointer; }
+.star.filled, .star.half { color: #f59e0b; }
+.star { color: rgba(148, 163, 184, 0.35); display: inline-flex; }
+#filter-breadcrumb { margin-top: 14px; padding: 10px 16px; background: rgba(255,255,255,0.04); border-radius: 12px; display: flex; justify-content: space-between; align-items: center; }
+#breadcrumb-reset { background: rgba(255,255,255,0.08); border: 1px solid var(--glass-border); padding: 5px 12px; border-radius: 8px; color: var(--text-primary); cursor: pointer; }
+.no-results { text-align: center; padding: 40px; font-size: 1.05rem; color: var(--text-secondary); }
+.no-results h3 { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+#clear-search { position: absolute; right: 14px; background: none; border: none; color: var(--text-muted); font-size: 1.4rem; cursor: pointer; display: none; }
 </style>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="shared.css">
     <link rel="stylesheet" href="kl-liquid-glass.css">
     <link rel="stylesheet" href="glass-components.css">
@@ -132,12 +136,26 @@
 
     <footer class="glass footer stagger" style="animation-delay:0.8s">
         <div style="font-weight:600;font-size:18px">KL Material</div>
-        <p style="color:var(--text-secondary);margin-top:8px">always free, always accessible</p>
+        <p style="color:var(--text-secondary);margin-top:8px">Always free, always accessible</p>
         <div class="footer-links">
             <a href="materials.html">Materials</a><a href="roadmap.html">Roadmap</a><a href="cgpa.html">CGPA Calc</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a>
         </div>
-        <div style="color:var(--text-muted);font-size:13px">&copy; 2026 Praveen Reddy &middot; Made with ❤️ for KL University students</div>
+        <div style="color:var(--text-muted);font-size:13px">&copy; 2026 Praveen Reddy &middot; Built for KL University students</div>
     </footer>
+
+    <dialog id="file-preview-dialog" closedby="any" aria-labelledby="previewDialogTitle">
+        <div class="preview-dialog-shell">
+            <div class="preview-dialog-head">
+                <div class="preview-dialog-title" id="previewDialogTitle">Material Preview</div>
+                <div class="preview-dialog-actions">
+                    <a id="previewOpenTabLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-glass" style="padding:7px 12px;font-size:0.8rem">Open in New Tab</a>
+                    <a id="previewDownloadLink" href="#" download class="btn btn-primary" style="padding:7px 12px;font-size:0.8rem">Download</a>
+                    <button type="button" id="previewCloseBtn" class="btn btn-glass" aria-label="Close preview" style="padding:7px 10px;font-size:0.82rem">&times;</button>
+                </div>
+            </div>
+            <div class="preview-dialog-body" id="previewDialogBody"></div>
+        </div>
+    </dialog>
 
     <button class="glass scroll-top" id="sTop" onclick="window.scrollTo(0,0)">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg>
@@ -145,6 +163,9 @@
 </div>
 
 
+<script defer src="icons.js"></script>
+<script defer src="study-store.js"></script>
+<script defer src="command-palette.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script defer src="supabase-db.js"></script>
 <script defer fetchpriority="high" src="github-materials.js"></script>

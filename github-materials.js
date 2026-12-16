@@ -18,33 +18,47 @@ const CACHE_DURATION = 30 * 60 * 1000;
 // LFS tracked extensions (from .gitattributes)
 const LFS_EXTENSIONS = ['.pdf', '.docx'];
 
+function subjectIconHtml(code) {
+  if (typeof window !== 'undefined' && window.KLIcons) {
+    return window.KLIcons.subject(code, 20);
+  }
+  return '';
+}
+
+function uiIconHtml(name, size) {
+  if (typeof window !== 'undefined' && window.KLIcons) {
+    return window.KLIcons.ui(name, size || 16);
+  }
+  return '';
+}
+
 // Subject configuration
 const subjects = {
   // ── 1st Year Odd Semester ──
   "BEEC": {
     name: "Basic Electrical & Electronic Circuits (BEEC)",
-    icon: '<i class="fa-solid fa-bolt"></i>',
+    icon: "BEEC",
     folder: "BEEC",
     year: 1,
     semester: 1
   },
   "DM": {
     name: "Discrete Mathematics (DM)",
-    icon: '<i class="fa-solid fa-calculator"></i>',
+    icon: "DM",
     folder: "DM",
     year: 1,
     semester: 1
   },
   "PSC": {
     name: "Problem Solving Through C (PSC)",
-    icon: '<i class="fa-solid fa-code"></i>',
+    icon: "PSC",
     folder: "PSC",
     year: 1,
     semester: 1
   },
   "DSD": {
     name: "Digital System Design (DSD)",
-    icon: '<i class="fa-solid fa-microchip"></i>',
+    icon: "DSD",
     folder: "DSD",
     year: 1,
     semester: 1
@@ -52,58 +66,110 @@ const subjects = {
   // ── 1st Year Even Semester ──
   "PP": {
     name: "Python Programming (PP)",
-    icon: '<i class="fa-brands fa-python"></i>',
+    icon: "PP",
     folder: "PP",
     year: 1,
     semester: 2
   },
   "LACE": {
     name: "Linear Algebra & Calculus for Engineers (LACE)",
-    icon: '<i class="fa-solid fa-square-root-variable"></i>',
+    icon: "LACE",
     folder: "LACE",
     year: 1,
     semester: 2
   },
   "DS": {
     name: "Data Structures (DS)",
-    icon: '<i class="fa-solid fa-diagram-project"></i>',
+    icon: "DS",
     folder: "DS",
     year: 1,
     semester: 2
   },
   "FIS": {
     name: "Fundamentals of IoT & Sensors (FIS)",
-    icon: '<i class="fa-solid fa-tower-broadcast"></i>',
+    icon: "FIS",
     folder: "FIS",
     year: 1,
     semester: 2
   },
   "COA": {
     name: "Computer Organization & Architecture (COA)",
-    icon: '<i class="fa-solid fa-computer"></i>',
+    icon: "COA",
     folder: "COA",
     year: 1,
     semester: 2
   }
 };
 
+function getPreviewKind(fileName) {
+  if (!fileName) return 'none';
+  const str = String(fileName).toLowerCase();
+  const dotIdx = str.lastIndexOf('.');
+  if (dotIdx === -1) return 'none';
+  const ext = str.slice(dotIdx);
+  if (ext === '.pdf') return 'pdf';
+  if (['.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg'].includes(ext)) return 'image';
+  return 'none';
+}
+
+function buildPreviewUrl(file, downloadUrl) {
+  const kind = getPreviewKind(file && file.name);
+  if (kind === 'image') return downloadUrl || null;
+  if (kind === 'pdf' && downloadUrl) {
+    return 'https://docs.google.com/gview?embedded=true&url=' + encodeURIComponent(downloadUrl);
+  }
+  return null;
+}
+
+function findPreviewTarget(grouped, subCode, previewName) {
+  if (!grouped || typeof grouped !== 'object' || !previewName) return null;
+  const targetName = String(previewName).trim();
+  if (!targetName) return null;
+  const lowerTarget = targetName.toLowerCase();
+  const normSub = String(subCode || '').trim().toUpperCase();
+
+  let buckets = [];
+  if (normSub && subjects[normSub] && Array.isArray(grouped[subjects[normSub].name])) {
+    buckets.push(grouped[subjects[normSub].name]);
+  } else if (normSub) {
+    for (const list of Object.values(grouped)) {
+      if (Array.isArray(list)) {
+        const subFiles = list.filter(f => f && String(f.folder || '').toUpperCase() === normSub);
+        if (subFiles.length) buckets.push(subFiles);
+      }
+    }
+  } else {
+    buckets = Object.values(grouped).filter(Array.isArray);
+  }
+
+  for (const files of buckets) {
+    const exact = files.find(f => f && f.name === targetName);
+    if (exact) return exact;
+    const ci = files.find(f => f && String(f.name || '').toLowerCase() === lowerTarget);
+    if (ci) return ci;
+  }
+  return null;
+}
+
 // DOM Elements
-const materialsList = document.getElementById("materials-list");
-const searchBar = document.getElementById("search-bar");
-const clearBtn = document.getElementById("clear-search");
+const _hasDom = typeof document !== 'undefined';
+const materialsList = _hasDom ? document.getElementById("materials-list") : null;
+const searchBar = _hasDom ? document.getElementById("search-bar") : null;
+const clearBtn = _hasDom ? document.getElementById("clear-search") : null;
 
 // Selector elements
-const yearSelector = document.getElementById("year-selector");
-const semesterGroup = document.getElementById("semester-group");
-const semesterSelector = document.getElementById("semester-selector");
-const subjectGroup = document.getElementById("subject-group");
-const subjectSelector = document.getElementById("subject-selector");
-const filterBreadcrumb = document.getElementById("filter-breadcrumb");
-const breadcrumbPath = document.getElementById("breadcrumb-path");
-const breadcrumbReset = document.getElementById("breadcrumb-reset");
+const yearSelector = _hasDom ? document.getElementById("year-selector") : null;
+const semesterGroup = _hasDom ? document.getElementById("semester-group") : null;
+const semesterSelector = _hasDom ? document.getElementById("semester-selector") : null;
+const subjectGroup = _hasDom ? document.getElementById("subject-group") : null;
+const subjectSelector = _hasDom ? document.getElementById("subject-selector") : null;
+const filterBreadcrumb = _hasDom ? document.getElementById("filter-breadcrumb") : null;
+const breadcrumbPath = _hasDom ? document.getElementById("breadcrumb-path") : null;
+const breadcrumbReset = _hasDom ? document.getElementById("breadcrumb-reset") : null;
 
 let allMaterials = {};
-const _urlParams = new URLSearchParams(window.location.search);
+const _searchStr = (typeof window !== 'undefined' && window.location && window.location.search) ? window.location.search : '';
+const _urlParams = new URLSearchParams(_searchStr);
 const _urlSub = (_urlParams.get('sub') || '').trim().toUpperCase();
 
 let activeYear = "all";
@@ -114,6 +180,9 @@ if (_urlSub && typeof subjects !== 'undefined' && subjects[_urlSub]) {
   activeSubject = _urlSub;
   activeYear = subjects[_urlSub].year.toString();
   activeSemester = subjects[_urlSub].semester.toString();
+  if (typeof window !== 'undefined' && window.KLStore) {
+    window.KLStore.recordRecent({ type: 'subject', folder: _urlSub });
+  }
 }
 
 let currentQuery = "";
@@ -209,13 +278,13 @@ function populateSubjectSelector(year, semester) {
   if (!subjectSelector) return;
 
   let html = `<button class="selector-pill active" data-subject="all">
-    <span class="pill-icon"><i class="fa-solid fa-book"></i></span><span>All Subjects</span>
+    <span class="pill-icon">${uiIconHtml('book', 15)}</span><span>All Subjects</span>
   </button>`;
 
   for (const [key, config] of Object.entries(subjects)) {
     if (config.year === year && config.semester === semester) {
       html += `<button class="selector-pill" data-subject="${key}">
-        <span class="pill-icon">${config.icon}</span><span>${key}</span>
+        <span class="pill-icon">${subjectIconHtml(key)}</span><span>${key}</span>
       </button>`;
     }
   }
@@ -254,7 +323,7 @@ function updateBreadcrumb() {
   }
 
   if (activeSubject !== "all" && subjects[activeSubject]) {
-    path += ` → ${subjects[activeSubject].icon} ${activeSubject}`;
+    path += ` → ${subjectIconHtml(activeSubject)} ${activeSubject}`;
   }
 
   breadcrumbPath.innerHTML = path;
@@ -305,7 +374,7 @@ function applyFilters() {
   }
 
   if (Object.keys(filtered).length === 0) {
-    materialsList.innerHTML = `<p class="no-results"><i class="fa-solid fa-box-open"></i> No materials available for this selection yet. Stay tuned!</p>`;
+    materialsList.innerHTML = `<p class="no-results">${uiIconHtml('folder', 18)} No materials available for this selection yet. Stay tuned!</p>`;
   } else {
     displayMaterials(filtered);
   }
@@ -499,7 +568,7 @@ function filterMaterials(query) {
 
   if (Object.keys(filtered).length === 0) {
     const safeQuery = query.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    materialsList.innerHTML = `<p class="no-results"><i class="fa-solid fa-magnifying-glass"></i> No materials found for "${safeQuery}"</p>`;
+    materialsList.innerHTML = `<p class="no-results">${uiIconHtml('search', 18)} No materials found for "${safeQuery}"</p>`;
   } else {
     displayMaterials(filtered);
   }
@@ -509,20 +578,21 @@ function displayMaterials(grouped) {
   if (!materialsList) return;
   materialsList.innerHTML = "";
   const frag = document.createDocumentFragment();
+  const store = typeof window !== 'undefined' ? window.KLStore : null;
 
   for (const subject in grouped) {
     const subjectCard = document.createElement("div");
     subjectCard.className = "subject-card";
 
     const subjectKey = Object.keys(subjects).find(key => subjects[key].name === subject);
-    const subjectIcon = subjects[subjectKey]?.icon || '<i class="fa-solid fa-book"></i>';
+    const subjectIcon = subjectKey ? subjectIconHtml(subjectKey) : uiIconHtml('book', 20);
 
     const header = document.createElement("div");
     header.className = "subject-header";
     header.innerHTML = `
       <div class="subject-title-wrap">
         <span class="subject-icon">${subjectIcon}</span>
-        <h2 class="subject-title">${subject}</h2>
+        <h2 class="subject-title">${escapeHtml(subject)}</h2>
       </div>
       <div class="subject-meta">
         <span class="files-count">${grouped[subject].length} files</span>
@@ -536,12 +606,15 @@ function displayMaterials(grouped) {
 
     grouped[subject].forEach((file) => {
       const name = file.name.replace(/_/g, " ");
-      const fileExt = name.split('.').pop().toUpperCase();
+      const dotPos = name.lastIndexOf('.');
+      const fileExt = dotPos > -1 ? name.slice(dotPos + 1).toUpperCase() : 'FILE';
       const downloadUrl = getDownloadUrl(file);
       const displayName = currentQuery ? highlightMatch(name, currentQuery) : escapeHtml(name);
+      const isPinned = store ? store.isBookmarked(file.folder, file.name) : false;
+      const previewKind = getPreviewKind(file.name);
 
       // Get metadata from Supabase (if available)
-      const sdb = window.supabaseDB;
+      const sdb = typeof window !== 'undefined' ? window.supabaseDB : null;
       const docId = sdb ? sdb.getDocId(file.folder, file.name) : '';
       const meta = materialsMetadata.get(docId);
       const downloadCount = meta ? (meta.downloads || 0) : 0;
@@ -553,33 +626,46 @@ function displayMaterials(grouped) {
       const hasHalf = (rating - fullStars) >= 0.5;
       let starsHtml = '';
       for (let s = 1; s <= 5; s++) {
-        if (s <= fullStars) starsHtml += '<span class="star filled" data-star="' + s + '"><i class="fa-solid fa-star"></i></span>';
-        else if (s === fullStars + 1 && hasHalf) starsHtml += '<span class="star half" data-star="' + s + '"><i class="fa-solid fa-star-half-stroke"></i></span>';
-        else starsHtml += '<span class="star" data-star="' + s + '"><i class="fa-regular fa-star"></i></span>';
+        if (s <= fullStars) starsHtml += '<span class="star filled" data-star="' + s + '">' + uiIconHtml('star', 14) + '</span>';
+        else if (s === fullStars + 1 && hasHalf) starsHtml += '<span class="star half" data-star="' + s + '">' + uiIconHtml('star-half', 14) + '</span>';
+        else starsHtml += '<span class="star" data-star="' + s + '">' + uiIconHtml('star-empty', 14) + '</span>';
       }
+
+      const safeFileAttr = escapeHtml(file.name);
+      const previewBtnHtml = previewKind !== 'none'
+        ? `<button type="button" class="btn btn-glass preview-btn" data-folder="${file.folder}" data-file="${safeFileAttr}">${uiIconHtml('preview', 15)}<span>Preview</span></button>`
+        : '';
 
       const card = document.createElement("div");
       card.className = "material-card";
       card.innerHTML = `
         <div class="card-header">
           <span class="file-icon">${getFileIcon(fileExt)}</span>
-          <span class="file-type-badge">${fileExt}</span>
+          <div class="card-header-right">
+            <span class="file-type-badge">${escapeHtml(fileExt)}</span>
+            <button type="button" class="pin-btn ${isPinned ? 'is-pinned' : ''}" data-folder="${file.folder}" data-file="${safeFileAttr}" aria-pressed="${isPinned ? 'true' : 'false'}" aria-label="${isPinned ? 'Unpin' : 'Pin'} ${safeFileAttr}" title="Pin material">
+              ${uiIconHtml(isPinned ? 'bookmark-filled' : 'bookmark', 16)}
+            </button>
+          </div>
         </div>
         <div class="card-body">
           <h3 class="material-name">${displayName}</h3>
           <div class="material-meta">
-            <span class="meta-downloads" title="Downloads"><i class="fa-solid fa-download"></i> ${downloadCount}</span>
+            <span class="meta-downloads" title="Downloads">${uiIconHtml('download', 14)} ${downloadCount}</span>
             <span class="meta-rating" title="${rating} / 5 (${ratingCount} ratings)">
-              <span class="stars-row" data-folder="${file.folder}" data-file="${escapeHtml(file.name)}">${starsHtml}</span>
+              <span class="stars-row" data-folder="${file.folder}" data-file="${safeFileAttr}">${starsHtml}</span>
               <small>${ratingCount > 0 ? rating.toFixed(1) : ''}</small>
             </span>
           </div>
         </div>
         <div class="card-footer">
-          <a href="${downloadUrl}" target="_blank" rel="noopener" class="download-link" data-folder="${file.folder}" data-file="${escapeHtml(file.name)}">
-            <span class="download-icon"><i class="fa-solid fa-download"></i></span>
-            <span>Download</span>
-          </a>
+          <div class="card-actions">
+            ${previewBtnHtml}
+            <a href="${downloadUrl}" target="_blank" rel="noopener noreferrer" class="download-link btn btn-primary" data-folder="${file.folder}" data-file="${safeFileAttr}">
+              <span class="download-icon">${uiIconHtml('download', 15)}</span>
+              <span>Download</span>
+            </a>
+          </div>
         </div>
       `;
 
@@ -588,8 +674,6 @@ function displayMaterials(grouped) {
         viewedFiles.add(docId);
         sdb.trackView(file.folder, file.name);
       }
-
-      // Star ratings are handled by the delegated listener on materialsList below.
 
       grid.appendChild(card);
     });
@@ -624,20 +708,10 @@ function highlightMatch(text, query) {
 }
 
 function getFileIcon(ext) {
-  const icons = {
-    'PDF': '<i class="fa-solid fa-file-pdf" style="color:#e74c3c"></i>',
-    'DOC': '<i class="fa-solid fa-file-word" style="color:#2b579a"></i>',
-    'DOCX': '<i class="fa-solid fa-file-word" style="color:#2b579a"></i>',
-    'PPT': '<i class="fa-solid fa-file-powerpoint" style="color:#d04423"></i>',
-    'PPTX': '<i class="fa-solid fa-file-powerpoint" style="color:#d04423"></i>',
-    'ZIP': '<i class="fa-solid fa-file-zipper" style="color:#f39c12"></i>',
-    'RAR': '<i class="fa-solid fa-file-zipper" style="color:#f39c12"></i>',
-    'TXT': '<i class="fa-solid fa-file-lines" style="color:#95a5a6"></i>',
-    'JPG': '<i class="fa-solid fa-file-image" style="color:#27ae60"></i>',
-    'JPEG': '<i class="fa-solid fa-file-image" style="color:#27ae60"></i>',
-    'PNG': '<i class="fa-solid fa-file-image" style="color:#27ae60"></i>'
-  };
-  return icons[ext] || '<i class="fa-solid fa-file" style="color:#00d4ff"></i>';
+  if (typeof window !== 'undefined' && window.KLIcons) {
+    return window.KLIcons.file(ext, 22);
+  }
+  return '';
 }
 
 // Load materials from GitHub
@@ -691,7 +765,7 @@ async function loadMaterials() {
                 if (errorData.message && errorData.message.includes('rate limit')) {
                   materialsList.innerHTML = `
                     <div class="no-results">
-                      <h3><i class="fa-solid fa-clock"></i> GitHub API Rate Limit Reached</h3>
+                      <h3>${uiIconHtml('clock', 18)} GitHub API Rate Limit Reached</h3>
                       <p>Too many requests! Please wait a few minutes and refresh.</p>
                     </div>
                   `;
@@ -727,7 +801,7 @@ async function loadMaterials() {
       console.warn('No materials found!');
       materialsList.innerHTML = `
         <div class="no-results">
-          <h3><i class="fa-solid fa-box-open"></i> No Materials Found</h3>
+          <h3>${uiIconHtml('folder', 18)} No Materials Found</h3>
           <p>Please add your PDF files to the <code>/materials</code> folder in your GitHub repository.</p>
           <p style="margin-top: 15px;">
             Folders needed: <strong>BEEC</strong>, <strong>DM</strong>, <strong>PSC</strong>, <strong>DSD</strong>
@@ -757,7 +831,7 @@ async function loadMaterials() {
     console.error("Error loading materials:", error);
     materialsList.innerHTML = `
       <div class="no-results">
-        <h3><i class="fa-solid fa-triangle-exclamation"></i> Error Loading Materials</h3>
+        <h3>${uiIconHtml('alert', 18)} Error Loading Materials</h3>
         <p>Could not load files from GitHub.</p>
         <p style="margin-top: 10px; font-size: 0.9rem;">Error: ${(error.message || '').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</p>
         <p style="margin-top: 10px; font-size: 0.85rem; opacity: 0.7;">Check browser console for details.</p>
@@ -823,27 +897,146 @@ if (materialsList && _isValidSubPage) {
       const searchContainer = document.querySelector('.advanced-search-container');
       if (searchContainer) searchContainer.scrollIntoView({ behavior: 'smooth' });
     }
+
+    // Handle ?preview=file deep-link auto-open
+    const previewFile = urlParams.get('preview');
+    if (previewFile) {
+      const targetFile = findPreviewTarget(allMaterials, _urlSub || activeSubject, previewFile);
+      if (targetFile) openFilePreview(targetFile);
+    }
   });
 }
 
-// ─── Event Delegation: Download Tracking & Star Ratings ───
+let _previewDialogWired = false;
+function openFilePreview(file) {
+  if (!_hasDom || !file) return;
+  const dlg = document.getElementById('file-preview-dialog');
+  if (!dlg) return;
+
+  const downloadUrl = getDownloadUrl(file);
+  const kind = getPreviewKind(file.name);
+  const previewUrl = buildPreviewUrl(file, downloadUrl);
+
+  if (typeof window !== 'undefined' && window.KLStore) {
+    window.KLStore.recordRecent({ type: 'file', folder: file.folder, name: file.name });
+  }
+  const sdb = typeof window !== 'undefined' ? window.supabaseDB : null;
+  if (sdb && sdb.isReady) {
+    const docId = sdb.getDocId(file.folder, file.name);
+    if (!viewedFiles.has(docId)) {
+      viewedFiles.add(docId);
+      sdb.trackView(file.folder, file.name);
+    }
+  }
+
+  const titleEl = document.getElementById('previewDialogTitle');
+  const tabLink = document.getElementById('previewOpenTabLink');
+  const dlLink = document.getElementById('previewDownloadLink');
+  const bodyEl = document.getElementById('previewDialogBody');
+  const closeBtn = document.getElementById('previewCloseBtn');
+
+  const cleanTitle = file.name.replace(/_/g, ' ');
+  if (titleEl) titleEl.textContent = cleanTitle;
+  if (tabLink) tabLink.href = downloadUrl;
+  if (dlLink) {
+    dlLink.href = downloadUrl;
+    dlLink.setAttribute('download', file.name);
+  }
+
+  if (bodyEl) {
+    bodyEl.innerHTML = '';
+    if (kind === 'image' && previewUrl) {
+      const img = document.createElement('img');
+      img.className = 'preview-dialog-image';
+      img.src = previewUrl;
+      img.alt = cleanTitle;
+      bodyEl.appendChild(img);
+    } else if (kind === 'pdf' && previewUrl) {
+      const frame = document.createElement('iframe');
+      frame.className = 'preview-dialog-frame';
+      frame.src = previewUrl;
+      frame.title = cleanTitle;
+      frame.loading = 'lazy';
+      bodyEl.appendChild(frame);
+    } else {
+      const box = document.createElement('div');
+      box.className = 'preview-dialog-fallback';
+      box.innerHTML = '<p>In-browser preview is unavailable for this file format.</p>';
+      const fallbackBtn = document.createElement('a');
+      fallbackBtn.className = 'btn btn-primary';
+      fallbackBtn.href = downloadUrl;
+      fallbackBtn.target = '_blank';
+      fallbackBtn.rel = 'noopener noreferrer';
+      fallbackBtn.textContent = 'Open in New Tab';
+      box.appendChild(fallbackBtn);
+      bodyEl.appendChild(box);
+    }
+  }
+
+  if (!_previewDialogWired) {
+    _previewDialogWired = true;
+    const closePreview = () => {
+      if (dlg.open && typeof dlg.close === 'function') dlg.close();
+      else dlg.removeAttribute('open');
+    };
+    if (closeBtn) closeBtn.addEventListener('click', closePreview);
+    dlg.addEventListener('close', () => {
+      if (bodyEl) bodyEl.innerHTML = '';
+    });
+    if (typeof HTMLDialogElement !== 'undefined' && !('closedBy' in HTMLDialogElement.prototype)) {
+      dlg.addEventListener('click', (e) => {
+        if (e.target !== dlg) return;
+        const rect = dlg.getBoundingClientRect();
+        const inside = e.clientY >= rect.top && e.clientY <= rect.bottom &&
+                       e.clientX >= rect.left && e.clientX <= rect.right;
+        if (!inside) closePreview();
+      });
+    }
+  }
+
+  if (!dlg.open) {
+    if (typeof dlg.showModal === 'function') dlg.showModal();
+    else dlg.setAttribute('open', '');
+  }
+}
+
+// ─── Event Delegation: Pin, Preview, Download Tracking & Star Ratings ───
 if (materialsList) {
-  // Track downloads
   materialsList.addEventListener('click', (e) => {
+    const pinBtn = e.target.closest('.pin-btn[data-folder]');
+    if (pinBtn && typeof window !== 'undefined' && window.KLStore) {
+      const folder = pinBtn.dataset.folder;
+      const file = pinBtn.dataset.file;
+      const pinned = window.KLStore.toggleBookmark(folder, file);
+      pinBtn.classList.toggle('is-pinned', pinned);
+      pinBtn.setAttribute('aria-pressed', pinned ? 'true' : 'false');
+      pinBtn.setAttribute('aria-label', (pinned ? 'Unpin ' : 'Pin ') + file);
+      pinBtn.innerHTML = uiIconHtml(pinned ? 'bookmark-filled' : 'bookmark', 16);
+      return;
+    }
+
+    const previewBtn = e.target.closest('.preview-btn[data-folder]');
+    if (previewBtn) {
+      const folder = previewBtn.dataset.folder;
+      const fileName = previewBtn.dataset.file;
+      const match = findPreviewTarget(allMaterials, folder, fileName) || { folder, name: fileName };
+      openFilePreview(match);
+      return;
+    }
+
     const downloadLink = e.target.closest('.download-link[data-folder]');
     if (downloadLink) {
       const folder = downloadLink.dataset.folder;
       const file = downloadLink.dataset.file;
-      const sdb = window.supabaseDB;
+      const sdb = typeof window !== 'undefined' ? window.supabaseDB : null;
       if (sdb && sdb.isReady && folder && file) {
         sdb.trackDownload(folder, file);
-        // Update the count in the UI
         const card = downloadLink.closest('.material-card');
         if (card) {
           const countEl = card.querySelector('.meta-downloads');
           if (countEl) {
             const current = parseInt(countEl.textContent.replace(/\D/g, '')) || 0;
-            countEl.innerHTML = '<i class="fa-solid fa-download"></i> ' + (current + 1);
+            countEl.innerHTML = uiIconHtml('download', 14) + ' ' + (current + 1);
           }
         }
       }
@@ -861,25 +1054,23 @@ if (materialsList) {
     const folder = starsRow.dataset.folder;
     const file = starsRow.dataset.file;
     const rating = parseInt(star.dataset.star);
-    const sdb = window.supabaseDB;
+    const sdb = typeof window !== 'undefined' ? window.supabaseDB : null;
 
     if (!sdb || !sdb.isReady || !folder || !file) return;
 
     sdb.rateMaterial(folder, file, rating).then((result) => {
       if (result.success) {
-        // Update stars display
         const allStars = starsRow.querySelectorAll('.star');
         allStars.forEach((s, i) => {
           if (i < rating) {
-            s.innerHTML = '<i class="fa-solid fa-star"></i>';
+            s.innerHTML = uiIconHtml('star', 14);
             s.classList.add('filled');
             s.classList.remove('half');
           } else {
-            s.innerHTML = '<i class="fa-regular fa-star"></i>';
+            s.innerHTML = uiIconHtml('star-empty', 14);
             s.classList.remove('filled', 'half');
           }
         });
-        // Update rating text
         const small = starsRow.parentElement.querySelector('small');
         if (small) small.textContent = result.rating.toFixed(1);
       } else if (result.message) {
@@ -887,4 +1078,18 @@ if (materialsList) {
       }
     });
   });
+}
+
+const _previewExports = {
+  getPreviewKind,
+  buildPreviewUrl,
+  findPreviewTarget,
+  getDownloadUrl,
+  subjects
+};
+if (typeof window !== 'undefined') {
+  window.KLSubjectPreview = _previewExports;
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = _previewExports;
 }
