@@ -874,60 +874,6 @@ html[data-theme="light"] .no-results {
   box-shadow: 0 2px 10px rgba(0, 212, 255, 0.5);
 }
 
-/* 3. Custom Cursor */
-.custom-cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 40px;
-  height: 40px;
-  border: 2px solid var(--accent-primary);
-  border-radius: 50%;
-  pointer-events: none;
-  transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
-  transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
-  z-index: 9999;
-  mix-blend-mode: difference;
-}
-
-.custom-cursor-dot {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 8px;
-  height: 8px;
-  background: var(--accent-primary);
-  border-radius: 50%;
-  pointer-events: none;
-  transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
-  z-index: 10000;
-  transition: width 0.3s ease, height 0.3s ease;
-}
-
-.custom-cursor.cursor-hover {
-  width: 60px;
-  height: 60px;
-  border-color: var(--accent-secondary);
-}
-
-.custom-cursor-dot.cursor-hover {
-  width: 12px;
-  height: 12px;
-}
-
-/* Hide default cursor on desktop */
-@media (min-width: 768px) {
-  body.custom-cursor-active {
-    cursor: none;
-  }
-
-  body.custom-cursor-active a,
-  body.custom-cursor-active button,
-  body.custom-cursor-active .card {
-    cursor: none;
-  }
-}
-
 /* 4. Scroll Reveal Animation */
 .reveal-on-scroll {
   opacity: 0;
