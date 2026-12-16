@@ -70,3 +70,7 @@ node_modules/
 
 # Embedded klmaterial subdirectory (separate repo)
 klmaterial/
+
+# Local worktrees & superpowers scratch
+.worktrees/
+.superpowers/
